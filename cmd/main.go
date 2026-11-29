@@ -5,7 +5,6 @@ import (
 	"math"
 	"os"
 	"raytrac/internal/canvas"
-	"raytrac/internal/ray"
 	"raytrac/internal/shared/color"
 	"raytrac/internal/shared/geom"
 )
@@ -56,7 +55,7 @@ func main() {
 				),
 			)
 			ray_direction := pixel_center.Sub(camera_center)
-			r := ray.New(camera_center, ray_direction)
+			r := geom.NewRay(camera_center, ray_direction)
 
 			img.Set(j, i, rayColor(r))
 		}
@@ -70,23 +69,23 @@ func main() {
 	fmt.Fprint(os.Stderr, "\033[2K\rDone\n")
 }
 
-func hit_sphere(center geom.Point3, radius float64, r ray.Ray) float64 {
+func hit_sphere(center geom.Point3, radius float64, r geom.Ray) float64 {
 	oc := center.Sub(r.Origin)
 
-	a := r.Direction.Dot(r.Direction)
-	b := r.Direction.Scale(-2).Dot(oc)
-	c := oc.Dot(oc) - radius*radius
+	a := r.Direction.LenSq()
+	h := r.Direction.Dot(oc)
+	c := oc.LenSq() - radius*radius
 
-	des := b*b - 4*a*c
+	des := h*h - a*c
 
 	if des < 0 {
 		return -1
 	}
 
-	return (-b - math.Sqrt(des)) / (2 * a)
+	return (h - math.Sqrt(des)) / a
 }
 
-func rayColor(r ray.Ray) color.Color {
+func rayColor(r geom.Ray) color.Color {
 	t := hit_sphere(geom.Pt(0, 0, -1), 0.5, r)
 	if t >= 0 {
 		n := r.At(t).Sub(geom.Pt(0, 0, -1)).Norm()
