@@ -52,10 +52,6 @@ func (v Vec3) Scale(f float64) Vec3 {
 	return Vec(f*v.X, f*v.Y, f*v.Z)
 }
 
-func (v Vec3) Lerp(to Vec3, t float64) Vec3 {
-	return v.Scale(1 - t).Add(to.Scale(t))
-}
-
 func (v Vec3) Dot(u Vec3) float64 {
 	return v.X*u.X + v.Y*u.Y + v.Z*u.Z
 }

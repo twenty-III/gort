@@ -5,94 +5,85 @@ import (
 	"math"
 	"os"
 	"raytrac/internal/canvas"
+	"raytrac/internal/object"
 	"raytrac/internal/shared/color"
 	"raytrac/internal/shared/geom"
 )
 
 const (
-	image_width  = 16 * 50
-	image_height = 9 * 50
-	image_path   = "out/image.png"
+	imageWidth  = 1920
+	imageHeight = 1080
+	imagePath   = "out/image.png"
+)
+
+var world = object.NewList(
+	object.Sph(0.5, geom.Pt(0, 0, -1)),
+	object.Sph(100, geom.Pt(0, -100.5, -1)),
 )
 
 func main() {
-	focal_len := 1.0
-	viewport_height := 2.0
-	viewport_width := viewport_height * (float64(image_width) / float64(image_height))
-	camera_center := geom.Pt(0, 0, 0)
+	focalLen := 1.0
+	viewportHeight := 2.0
+	viewportWidth := viewportHeight * (float64(imageWidth) / float64(imageHeight))
+	cameraCenter := geom.Pt(0, 0, 0)
 
-	viewport_u := geom.Vec(viewport_width, 0, 0)
-	viewport_v := geom.Vec(0, -viewport_height, 0)
+	viewportU := geom.Vec(viewportWidth, 0, 0)
+	viewportV := geom.Vec(0, -viewportHeight, 0)
 
-	pixel_delta_u := viewport_u.Scale(1.0 / image_width)
-	pixel_delta_v := viewport_v.Scale(1.0 / image_height)
+	pixelDeltaU := viewportU.Scale(1.0 / imageWidth)
+	pixelDeltaV := viewportV.Scale(1.0 / imageHeight)
 
-	viewport_upper_left := camera_center.Move(
+	viewportUpperLeft := cameraCenter.Move(
 		geom.Sum(
-			geom.Vec(0, 0, -focal_len),
-			viewport_u.Scale(-0.5),
-			viewport_v.Scale(-0.5),
+			geom.Vec(0, 0, -focalLen),
+			viewportU.Scale(-0.5),
+			viewportV.Scale(-0.5),
 		),
 	)
 
-	pixel00_loc := viewport_upper_left.Move(
+	pixel00Loc := viewportUpperLeft.Move(
 		geom.Sum(
-			pixel_delta_u,
-			pixel_delta_v,
+			pixelDeltaU,
+			pixelDeltaV,
 		).Scale(0.5),
 	)
 
-	img := canvas.New(image_width, image_height)
+	img := canvas.New(imageWidth, imageHeight)
 
-	for i := range image_height {
-		fmt.Fprintf(os.Stderr, "\033[2K\rLine remaining: %v", image_height-i)
+	for i := range imageHeight {
+		fmt.Fprintf(os.Stderr, "\033[2K\rRendering: %v%%", 100*(i+1)/imageHeight)
 
-		for j := range image_width {
-			pixel_center := pixel00_loc.Move(
+		for j := range imageWidth {
+			pixelCenter := pixel00Loc.Move(
 				geom.Sum(
-					pixel_delta_v.Scale(float64(i)),
-					pixel_delta_u.Scale(float64(j)),
+					pixelDeltaV.Scale(float64(i)),
+					pixelDeltaU.Scale(float64(j)),
 				),
 			)
-			ray_direction := pixel_center.Sub(camera_center)
-			r := geom.NewRay(camera_center, ray_direction)
+
+			rayDirection := pixelCenter.Sub(cameraCenter)
+			r := geom.Cast(cameraCenter, rayDirection)
 
 			img.Set(j, i, rayColor(r))
 		}
 	}
 
-	if err := img.Save(image_path); err != nil {
+	fmt.Fprint(os.Stderr, "\nSaving image\n")
+	if err := img.Save(imagePath); err != nil {
 		fmt.Fprintf(os.Stderr, "error while saving image: %v\n", err)
 		return
 	}
 
-	fmt.Fprint(os.Stderr, "\033[2K\rDone\n")
-}
-
-func hit_sphere(center geom.Point3, radius float64, r geom.Ray) float64 {
-	oc := center.Sub(r.Origin)
-
-	a := r.Direction.LenSq()
-	h := r.Direction.Dot(oc)
-	c := oc.LenSq() - radius*radius
-
-	des := h*h - a*c
-
-	if des < 0 {
-		return -1
-	}
-
-	return (h - math.Sqrt(des)) / a
+	fmt.Fprint(os.Stderr, "Done\n")
 }
 
 func rayColor(r geom.Ray) color.Color {
-	t := hit_sphere(geom.Pt(0, 0, -1), 0.5, r)
-	if t >= 0 {
-		n := r.At(t).Sub(geom.Pt(0, 0, -1)).Norm()
-		return color.New(n.X+1, n.Y+1, n.Z+1).Scale(0.5)
+	rec, ok := world.Hit(r, geom.Iv(0.001, math.Inf(1)))
+	if ok {
+		return color.RGB(rec.Normal.X+1, rec.Normal.Y+1, rec.Normal.Z+1).Scale(0.5)
 	}
 
-	unit_dir := r.Direction.Norm()
-	a := 0.5 * (unit_dir.Y + 1)
-	return color.New(1, 1, 1).Lerp(color.New(0.5, 0.7, 1), a)
+	unitDir := r.Direction.Norm()
+	a := 0.5 * (unitDir.Y + 1)
+	return color.RGB(1, 1, 1).Lerp(color.RGB(0.5, 0.7, 1), a)
 }

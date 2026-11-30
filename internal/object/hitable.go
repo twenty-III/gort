@@ -5,11 +5,10 @@ import (
 )
 
 type HitRecord struct {
-	Pt     geom.Point3
-	Normal geom.Vec3
 	T      float64
+	Normal geom.Vec3
 }
 
 type Hitable interface {
-	Hit(ry geom.Ray, tmin, tmax float64) (HitRecord, bool)
+	Hit(ry geom.Ray, rayT geom.Interval) (HitRecord, bool)
 }
