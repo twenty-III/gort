@@ -10,5 +10,5 @@ type HitRecord struct {
 }
 
 type Hitable interface {
-	Hit(ry geom.Ray, rayT geom.Interval) (HitRecord, bool)
+	Hit(ry geom.Ray, rayIv geom.Interval) (HitRecord, bool)
 }
