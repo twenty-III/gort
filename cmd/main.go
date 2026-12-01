@@ -4,10 +4,11 @@ import (
 	"fmt"
 	"math"
 	"os"
-	"raytrac/internal/canvas"
-	"raytrac/internal/object"
-	"raytrac/internal/shared/color"
-	"raytrac/internal/shared/geom"
+
+	"github.com/twenty-III/gort/internal/canvas"
+	"github.com/twenty-III/gort/internal/object"
+	"github.com/twenty-III/gort/internal/shared/color"
+	"github.com/twenty-III/gort/internal/shared/geom"
 )
 
 const (

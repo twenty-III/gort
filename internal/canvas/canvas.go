@@ -8,7 +8,8 @@ import (
 	"math"
 	"os"
 	"path/filepath"
-	"raytrac/internal/shared/color"
+
+	"github.com/twenty-III/gort/internal/shared/color"
 )
 
 type Image struct {

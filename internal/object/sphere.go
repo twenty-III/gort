@@ -2,7 +2,8 @@ package object
 
 import (
 	"math"
-	"raytrac/internal/shared/geom"
+
+	"github.com/twenty-III/gort/internal/shared/geom"
 )
 
 type Sphere struct {
