@@ -1,6 +1,6 @@
 package camera
 
-import "github.com/twenty-III/gort/domain/color"
+import "github.com/twenty-III/gort/color"
 
 type Canvas interface {
 	Dim() (width int, height int)

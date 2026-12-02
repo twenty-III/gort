@@ -6,8 +6,8 @@ import (
 
 	"github.com/twenty-III/gort/camera"
 	"github.com/twenty-III/gort/canvas"
-	"github.com/twenty-III/gort/domain/geom"
-	"github.com/twenty-III/gort/domain/object"
+	"github.com/twenty-III/gort/geom"
+	"github.com/twenty-III/gort/object"
 )
 
 const (

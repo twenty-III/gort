@@ -1,6 +1,6 @@
 package object
 
-import "github.com/twenty-III/gort/domain/geom"
+import "github.com/twenty-III/gort/geom"
 
 type HitRecord struct {
 	T      float64

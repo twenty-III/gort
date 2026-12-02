@@ -5,9 +5,9 @@ import (
 	"math"
 	"os"
 
-	"github.com/twenty-III/gort/domain/color"
-	"github.com/twenty-III/gort/domain/geom"
-	"github.com/twenty-III/gort/domain/object"
+	"github.com/twenty-III/gort/color"
+	"github.com/twenty-III/gort/geom"
+	"github.com/twenty-III/gort/object"
 )
 
 type Camera struct {
