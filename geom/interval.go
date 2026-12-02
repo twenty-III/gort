@@ -11,7 +11,7 @@ type Interval struct {
 	Min, Max float64
 }
 
-func Iv(mn, mx float64) Interval {
+func NewInterval(mn, mx float64) Interval {
 	return Interval{mn, mx}
 }
 

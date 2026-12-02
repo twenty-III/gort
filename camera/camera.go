@@ -7,7 +7,7 @@ import (
 
 	"github.com/twenty-III/gort/color"
 	"github.com/twenty-III/gort/geom"
-	"github.com/twenty-III/gort/scene"
+	"github.com/twenty-III/gort/object"
 )
 
 type Camera struct {
@@ -24,19 +24,19 @@ func New(opts ...Option) Camera {
 	return c
 }
 
-func (c Camera) Render(world scene.Object, canvas Canvas) {
-	dimX, dimY := canvas.Dim()
+func (c Camera) Render(world object.Hitable, canvas Canvas) {
+	dimX, dimY := canvas.Dimensions()
 	width := c.Height * float64(dimX) / float64(dimY)
 
-	viewportU := geom.Vec(width, 0, 0)
-	viewportV := geom.Vec(0, -c.Height, 0)
+	viewportU := geom.NewVec3(width, 0, 0)
+	viewportV := geom.NewVec3(0, -c.Height, 0)
 
 	pixelDeltaU := viewportU.Scale(1.0 / float64(dimX))
 	pixelDeltaV := viewportV.Scale(1.0 / float64(dimY))
 
 	viewportUpperLeft := c.Position.Move(
 		geom.Sum(
-			geom.Vec(0, 0, -c.Focus),
+			geom.NewVec3(0, 0, -c.Focus),
 			viewportU.Scale(-0.5),
 			viewportV.Scale(-0.5),
 		),
@@ -61,16 +61,16 @@ func (c Camera) Render(world scene.Object, canvas Canvas) {
 			)
 
 			rayDirection := pixelCenter.Sub(c.Position)
-			r := geom.Cast(c.Position, rayDirection)
+			r := geom.NewRay(c.Position, rayDirection)
 
 			canvas.Set(j, i, rayColor(r, world))
 		}
 	}
 }
 
-func rayColor(r geom.Ray, world scene.Object) color.Color {
+func rayColor(r geom.Ray, world object.Hitable) color.Color {
 	// hit something
-	rec, ok := world.Hit(r, geom.Iv(0.001, math.Inf(1)))
+	rec, ok := world.Hit(r, geom.NewInterval(0.001, math.Inf(1)))
 	if ok {
 		return color.RGB(rec.Normal.X+1, rec.Normal.Y+1, rec.Normal.Z+1).Scale(0.5)
 	}
@@ -85,6 +85,6 @@ func defaultCam() Camera {
 	return Camera{
 		Focus:    1,
 		Height:   2,
-		Position: geom.Pt(0, 0, 0),
+		Position: geom.NewPoint3(0, 0, 0),
 	}
 }

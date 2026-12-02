@@ -18,7 +18,7 @@ type Image struct {
 	buf *image.NRGBA
 }
 
-func Img(width, height int) *Image {
+func NewImage(width, height int) *Image {
 	return &Image{
 		Width:  width,
 		Height: height,
@@ -26,7 +26,7 @@ func Img(width, height int) *Image {
 	}
 }
 
-func (i *Image) Dim() (width int, height int) {
+func (i *Image) Dimensions() (width int, height int) {
 	return i.Width, i.Height
 }
 

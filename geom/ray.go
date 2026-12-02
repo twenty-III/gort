@@ -5,7 +5,7 @@ type Ray struct {
 	Direction Vec3
 }
 
-func Cast(origin Point3, direction Vec3) Ray {
+func NewRay(origin Point3, direction Vec3) Ray {
 	return Ray{Origin: origin, Direction: direction}
 }
 
