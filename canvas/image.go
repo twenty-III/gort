@@ -9,17 +9,26 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/twenty-III/gort/internal/shared/color"
+	"github.com/twenty-III/gort/domain/color"
 )
 
 type Image struct {
+	Width  int
+	Height int
+
 	buf *image.NRGBA
 }
 
-func New(width, height int) *Image {
+func NewImage(width, height int) *Image {
 	return &Image{
-		buf: image.NewNRGBA(image.Rect(0, 0, width, height)),
+		Width:  width,
+		Height: height,
+		buf:    image.NewNRGBA(image.Rect(0, 0, width, height)),
 	}
+}
+
+func (img *Image) Dim() (width int, height int) {
+	return img.Width, img.Height
 }
 
 func (img *Image) Set(x, y int, c color.Color) {
@@ -36,12 +45,12 @@ func (img *Image) Save(path string) error {
 		return err
 	}
 
-	var bbuf bytes.Buffer
-	if err := png.Encode(&bbuf, img.buf); err != nil {
+	var buf bytes.Buffer
+	if err := png.Encode(&buf, img.buf); err != nil {
 		return err
 	}
 
-	return os.WriteFile(path, bbuf.Bytes(), 0o644)
+	return os.WriteFile(path, buf.Bytes(), 0o644)
 }
 
 func toByte(v float64) uint8 {

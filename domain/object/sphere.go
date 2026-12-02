@@ -3,7 +3,7 @@ package object
 import (
 	"math"
 
-	"github.com/twenty-III/gort/internal/shared/geom"
+	"github.com/twenty-III/gort/domain/geom"
 )
 
 type Sphere struct {

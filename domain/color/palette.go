@@ -1,0 +1,33 @@
+package color
+
+var (
+	Black     = RGB(0, 0, 0)
+	White     = RGB(1, 1, 1)
+	Gray      = RGB(0.5, 0.5, 0.5)
+	LightGray = RGB(0.75, 0.75, 0.75)
+	DarkGray  = RGB(0.25, 0.25, 0.25)
+
+	Red     = RGB(1, 0, 0)
+	Green   = RGB(0, 1, 0)
+	Blue    = RGB(0, 0, 1)
+	Yellow  = RGB(1, 1, 0)
+	Cyan    = RGB(0, 1, 1)
+	Magenta = RGB(1, 0, 1)
+
+	Orange  = RGB(1, 0.5, 0)
+	Purple  = RGB(0.5, 0, 0.5)
+	Pink    = RGB(1, 0.75, 0.8)
+	Brown   = RGB(0.6, 0.3, 0.1)
+	Teal    = RGB(0, 0.5, 0.5)
+	Navy    = RGB(0, 0, 0.5)
+	Olive   = RGB(0.5, 0.5, 0)
+	Maroon  = RGB(0.5, 0, 0)
+	Lime    = RGB(0.5, 1, 0)
+	Indigo  = RGB(0.29, 0, 0.51)
+	Violet  = RGB(0.56, 0, 1)
+	Gold    = RGB(1, 0.84, 0)
+	Silver  = RGB(0.75, 0.75, 0.75)
+	Coral   = RGB(1, 0.5, 0.31)
+	Salmon  = RGB(0.98, 0.5, 0.45)
+	SkyBlue = RGB(0.5, 0.7, 1.0)
+)
