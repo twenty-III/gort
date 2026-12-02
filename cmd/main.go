@@ -8,6 +8,7 @@ import (
 	"github.com/twenty-III/gort/canvas"
 	"github.com/twenty-III/gort/geom"
 	"github.com/twenty-III/gort/object"
+	"github.com/twenty-III/gort/scene"
 )
 
 const (
@@ -16,15 +17,20 @@ const (
 	imagePath   = "out/image.png"
 )
 
-var world = object.NewList(
-	object.Sph(0.5, geom.Pt(0, 0, -1)),
-	object.Sph(100, geom.Pt(0, -100.5, -1)),
+var world = scene.New(
+	object.NewSphere(0.2, geom.Pt(0, 0, -0.5)),
+	object.NewSphere(0.5, geom.Pt(0, 0, -1)),
+	object.NewSphere(100, geom.Pt(0, -100.5, -1)),
 )
 
 func main() {
-	img := canvas.NewImage(imageWidth, imageHeight)
+	img := canvas.Img(imageWidth, imageHeight)
 
-	cam := camera.New()
+	cam := camera.New(
+		camera.WithFocus(4),
+		camera.WithHeight(3),
+	)
+
 	cam.Render(world, img)
 
 	fmt.Fprint(os.Stderr, "\nSaving image\n")

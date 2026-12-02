@@ -1,4 +1,4 @@
-package object
+package scene
 
 import "github.com/twenty-III/gort/geom"
 
@@ -7,6 +7,6 @@ type HitRecord struct {
 	Normal geom.Vec3
 }
 
-type Hitable interface {
-	Hit(ry geom.Ray, rayIv geom.Interval) (HitRecord, bool)
+type Object interface {
+	Hit(ray geom.Ray, rayIv geom.Interval) (HitRecord, bool)
 }

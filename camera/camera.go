@@ -7,7 +7,7 @@ import (
 
 	"github.com/twenty-III/gort/color"
 	"github.com/twenty-III/gort/geom"
-	"github.com/twenty-III/gort/object"
+	"github.com/twenty-III/gort/scene"
 )
 
 type Camera struct {
@@ -24,7 +24,7 @@ func New(opts ...Option) Camera {
 	return c
 }
 
-func (c Camera) Render(world object.Hitable, canvas Canvas) {
+func (c Camera) Render(world scene.Object, canvas Canvas) {
 	dimX, dimY := canvas.Dim()
 	width := c.Height * float64(dimX) / float64(dimY)
 
@@ -68,7 +68,7 @@ func (c Camera) Render(world object.Hitable, canvas Canvas) {
 	}
 }
 
-func rayColor(r geom.Ray, world object.Hitable) color.Color {
+func rayColor(r geom.Ray, world scene.Object) color.Color {
 	// hit something
 	rec, ok := world.Hit(r, geom.Iv(0.001, math.Inf(1)))
 	if ok {

@@ -1,22 +1,22 @@
-package object
+package scene
 
 import "github.com/twenty-III/gort/geom"
 
-type List []Hitable
+type Scene []Object
 
-func NewList(objs ...Hitable) List {
+func New(objs ...Object) Scene {
 	return objs
 }
 
-func (l *List) Add(objs ...Hitable) {
-	*l = append(*l, objs...)
+func (s *Scene) Add(objs ...Object) {
+	*s = append(*s, objs...)
 }
 
-func (l List) Hit(ray geom.Ray, rayIv geom.Interval) (HitRecord, bool) {
+func (s Scene) Hit(ray geom.Ray, rayIv geom.Interval) (HitRecord, bool) {
 	isHitting := false
 	var closest HitRecord
 
-	for _, o := range l {
+	for _, o := range s {
 		if rec, ok := o.Hit(ray, rayIv); ok {
 			isHitting = true
 			closest = rec

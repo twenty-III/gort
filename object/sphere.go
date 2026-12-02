@@ -4,6 +4,7 @@ import (
 	"math"
 
 	"github.com/twenty-III/gort/geom"
+	"github.com/twenty-III/gort/scene"
 )
 
 type Sphere struct {
@@ -11,11 +12,11 @@ type Sphere struct {
 	Center geom.Point3
 }
 
-func Sph(radius float64, center geom.Point3) Sphere {
+func NewSphere(radius float64, center geom.Point3) Sphere {
 	return Sphere{radius, center}
 }
 
-func (s Sphere) Hit(ray geom.Ray, rayIv geom.Interval) (HitRecord, bool) {
+func (s Sphere) Hit(ray geom.Ray, rayIv geom.Interval) (scene.HitRecord, bool) {
 	oc := s.Center.Sub(ray.Origin)
 
 	a := ray.Direction.LenSq()
@@ -24,7 +25,7 @@ func (s Sphere) Hit(ray geom.Ray, rayIv geom.Interval) (HitRecord, bool) {
 
 	des := h*h - a*c
 	if des < 0 {
-		return HitRecord{}, false
+		return scene.HitRecord{}, false
 	}
 
 	sqrtD := math.Sqrt(des)
@@ -32,18 +33,18 @@ func (s Sphere) Hit(ray geom.Ray, rayIv geom.Interval) (HitRecord, bool) {
 	root2 := (h + sqrtD) / a
 
 	if rayIv.Surrounds(root1) {
-		return HitRecord{
+		return scene.HitRecord{
 			T:      root1,
 			Normal: ray.At(root1).Sub(s.Center).Scale(1 / s.Radius),
 		}, true
 	}
 
 	if rayIv.Surrounds(root2) {
-		return HitRecord{
+		return scene.HitRecord{
 			T:      root2,
 			Normal: ray.At(root2).Sub(s.Center).Scale(1 / s.Radius),
 		}, true
 	}
 
-	return HitRecord{}, false
+	return scene.HitRecord{}, false
 }
