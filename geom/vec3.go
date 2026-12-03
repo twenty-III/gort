@@ -12,6 +12,10 @@ func NewVec3(x, y, z float64) Vec3 {
 	return Vec3{X: x, Y: y, Z: z}
 }
 
+func (v Vec3) Validate() error {
+	return validateFinite3("vec3", v.X, v.Y, v.Z)
+}
+
 func (v Vec3) Len() float64 {
 	return math.Sqrt(v.LenSq())
 }
