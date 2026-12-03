@@ -5,7 +5,10 @@ import (
 	"fmt"
 	"math"
 	"os"
+	"runtime"
 	"strings"
+	"sync"
+	"sync/atomic"
 
 	"github.com/twenty-III/gort/camera"
 	"github.com/twenty-III/gort/color"
@@ -19,6 +22,7 @@ type Render struct {
 	height     int
 	sampler    sampler.Sampler
 	onProgress func(done, total int)
+	workers    int
 }
 
 func New(opts ...Option) (*Render, error) {
@@ -27,6 +31,7 @@ func New(opts ...Option) (*Render, error) {
 		height:     1080,
 		sampler:    sampler.NewStratified(5),
 		onProgress: defaultProgress,
+		workers:    runtime.GOMAXPROCS(0),
 	}
 
 	if err := r.Apply(opts...); err != nil {
@@ -70,14 +75,32 @@ func (r *Render) Render(w *world.World, c *camera.Camera) *Image {
 		return rayColor(vp.Ray(ox, oy), w)
 	}
 
-	for y := range r.height {
-		for x := range r.width {
-			img.Set(x, y, r.sampler.Sample(x, y, eval))
-		}
-		if r.onProgress != nil {
-			r.onProgress(y+1, r.height)
-		}
+	var nextRow, doneRows atomic.Int64
+	var progMu sync.Mutex
+	var wg sync.WaitGroup
+
+	for range r.workers {
+		wg.Go(func() {
+			for {
+				y := int(nextRow.Add(1) - 1)
+				if y >= r.height {
+					return
+				}
+
+				for x := range r.width {
+					img.Set(x, y, r.sampler.Sample(x, y, eval))
+				}
+
+				if r.onProgress != nil {
+					d := int(doneRows.Add(1))
+					progMu.Lock()
+					r.onProgress(d, r.height)
+					progMu.Unlock()
+				}
+			}
+		})
 	}
+	wg.Wait()
 
 	return img
 }
@@ -99,6 +122,10 @@ func (r *Render) validate() error {
 		return err
 	}
 
+	if r.workers <= 0 {
+		return errors.New("workers cannot be <= 0")
+	}
+
 	return nil
 }
 
@@ -111,10 +138,7 @@ func rayColor(ray geom.Ray, w *world.World) color.Color {
 }
 
 func defaultProgress(done, total int) {
-	if total <= 0 {
-		return
-	}
-	const barWidth = 30
+	const barWidth = 50
 	filled := done * barWidth / total
 	pct := done * 100 / total
 	bar := strings.Repeat("=", filled) + strings.Repeat(" ", barWidth-filled)

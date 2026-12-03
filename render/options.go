@@ -22,3 +22,9 @@ func WithProgress(fn func(done, total int)) Option {
 		r.onProgress = fn
 	}
 }
+
+func WithWorkers(n int) Option {
+	return func(r *Render) {
+		r.workers = n
+	}
+}
