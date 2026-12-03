@@ -11,16 +11,16 @@ import (
 )
 
 type Render struct {
-	width  int
-	height int
-	strat  int
+	width   int
+	height  int
+	samples int
 }
 
 func New(opts ...Option) (*Render, error) {
 	r := &Render{
-		width:  1920,
-		height: 1080,
-		strat:  5,
+		width:   1920,
+		height:  1080,
+		samples: 5,
 	}
 
 	if err := r.Apply(opts...); err != nil {
@@ -59,21 +59,21 @@ func (r *Render) Render(w *world.World, c *camera.Camera) *Image {
 
 	img := NewImage(r.width, r.height)
 	vp := c.View(r.width, r.height)
-	invStrat := 1 / float64(r.strat)
+	invsamples := 1 / float64(r.samples)
 
 	for y := range r.height {
 		for x := range r.width {
 			pixClr := color.Black
-			for sy := range r.strat {
-				for sx := range r.strat {
-					ox := float64(x) - 0.5 + float64(sx)*invStrat
-					oy := float64(y) - 0.5 + float64(sy)*invStrat
+			for sy := range r.samples {
+				for sx := range r.samples {
+					ox := float64(x) - 0.5 + float64(sx)*invsamples
+					oy := float64(y) - 0.5 + float64(sy)*invsamples
 
 					ray := vp.Ray(ox, oy)
 					pixClr = pixClr.Add(rayColor(ray, w))
 				}
 			}
-			img.Set(x, y, pixClr.Scale(invStrat*invStrat))
+			img.Set(x, y, pixClr.Scale(invsamples*invsamples))
 		}
 	}
 
@@ -89,8 +89,8 @@ func (r *Render) validate() error {
 		return errors.New("render size must be > 0")
 	}
 
-	if r.strat < 1 {
-		return errors.New("render strat must be >= 1")
+	if r.samples < 1 {
+		return errors.New("render samples must be >= 1")
 	}
 
 	return nil

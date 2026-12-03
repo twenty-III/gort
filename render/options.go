@@ -9,8 +9,8 @@ func WithSize(width, height int) Option {
 	}
 }
 
-func WithStrat(strat int) Option {
+func WithSamples(samples int) Option {
 	return func(r *Render) {
-		r.strat = strat
+		r.samples = samples
 	}
 }
