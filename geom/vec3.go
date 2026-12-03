@@ -12,14 +12,6 @@ func NewVec3(x, y, z float64) Vec3 {
 	return Vec3{X: x, Y: y, Z: z}
 }
 
-func Sum(vecs ...Vec3) Vec3 {
-	var res Vec3
-	for _, v := range vecs {
-		res = res.Add(v)
-	}
-	return res
-}
-
 func (v Vec3) Len() float64 {
 	return math.Sqrt(v.LenSq())
 }

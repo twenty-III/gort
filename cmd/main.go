@@ -22,11 +22,7 @@ var world = object.NewGroup(
 )
 
 func main() {
-	cam := camera.Camera{
-		Position: geom.NewPoint3(0, 0, 0),
-		Focus:    2,
-		VFov:     90,
-	}
+	cam := camera.New()
 
 	img := cam.Capture(world, imageWidth, imageHeight)
 

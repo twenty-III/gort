@@ -12,6 +12,7 @@ type Camera struct {
 	Position geom.Point3
 	Focus    float64
 	VFov     float64
+	Strat    int
 }
 
 func New() Camera {
@@ -19,6 +20,7 @@ func New() Camera {
 		Position: geom.NewPoint3(0, 0, 0),
 		Focus:    1,
 		VFov:     90,
+		Strat:    5,
 	}
 }
 
@@ -29,21 +31,25 @@ func (c Camera) Capture(world object.Hitable, width, height int) *Image {
 
 	img := NewImage(width, height)
 	vp := c.viewport(width, height)
+	invStrat := 1 / float64(c.Strat)
 
 	for y := range height {
 		for x := range width {
-			ray := vp.ray(c.Position, x, y)
-			img.Set(x, y, rayColor(ray, world))
+			pixClr := color.White
+			for sy := range c.Strat {
+				for sx := range c.Strat {
+					ox := float64(x) - 0.5 + float64(sx)*invStrat
+					oy := float64(y) - 0.5 + float64(sy)*invStrat
+
+					ray := vp.ray(c.Position, ox, oy)
+					pixClr = pixClr.Add(rayColor(ray, world))
+				}
+			}
+			img.Set(x, y, pixClr.Scale(invStrat*invStrat))
 		}
 	}
 
 	return img
-}
-
-type viewport struct {
-	pixel00 geom.Point3
-	pixelDx geom.Vec3
-	pixelDy geom.Vec3
 }
 
 func (c Camera) viewport(width, height int) viewport {
@@ -56,13 +62,13 @@ func (c Camera) viewport(width, height int) viewport {
 	pixelDx := viewPortX.Scale(1.0 / float64(width))
 	pixelDy := viewPortY.Scale(1.0 / float64(height))
 
-	upperLeft := c.Position.Move(geom.Sum(
-		geom.NewVec3(0, 0, -c.Focus),
-		viewPortX.Scale(-0.5),
-		viewPortY.Scale(-0.5),
-	))
+	upperLeft := c.Position.Move(
+		geom.NewVec3(0, 0, -c.Focus).
+			Add(viewPortX.Scale(-0.5)).
+			Add(viewPortY.Scale(-0.5)),
+	)
 	pixel00 := upperLeft.Move(
-		geom.Sum(pixelDx, pixelDy).Scale(0.5),
+		pixelDx.Add(pixelDy).Scale(0.5),
 	)
 
 	return viewport{
@@ -72,17 +78,10 @@ func (c Camera) viewport(width, height int) viewport {
 	}
 }
 
-func (vp viewport) ray(origin geom.Point3, x, y int) geom.Ray {
-	loc := vp.pixel00.Move(
-		vp.pixelDx.Scale(float64(x)).Add(vp.pixelDy.Scale(float64(y))),
-	)
-	return geom.NewRay(origin, loc.Sub(origin))
-}
-
 func rayColor(ray geom.Ray, world object.Hitable) color.Color {
 	hr, ok := world.Hit(ray, geom.NewInterval(0.001, math.Inf(1)))
 	if ok {
 		return color.RGB(hr.Normal.X+1, hr.Normal.Y+1, hr.Normal.Z+1).Scale(0.5)
 	}
-	return color.Olive
+	return color.Black
 }

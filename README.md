@@ -23,3 +23,4 @@ just sample <name>
 ### Our First World
 
 ![Our First World](samples/our_first_world.png)
+![Our Antialiased World](samples/our_antialiased_world.png)
