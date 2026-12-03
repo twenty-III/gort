@@ -16,3 +16,9 @@ func WithSampler(s sampler.Sampler) Option {
 		r.sampler = s
 	}
 }
+
+func WithProgress(fn func(done, total int)) Option {
+	return func(r *Render) {
+		r.onProgress = fn
+	}
+}

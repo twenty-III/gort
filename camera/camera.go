@@ -54,7 +54,7 @@ func (c *Camera) View(width, height int) View {
 		return View{}
 	}
 
-	viewportHeight := 2 * math.Tan(geom.DegToRad(c.vfov)/2)
+	viewportHeight := 2 * math.Tan(geom.DegToRad(c.vfov)/2) * c.focus
 	viewportWidth := viewportHeight * (float64(width) / float64(height))
 
 	viewPortX := geom.NewVec3(viewportWidth, 0, 0)

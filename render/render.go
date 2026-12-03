@@ -2,7 +2,10 @@ package render
 
 import (
 	"errors"
+	"fmt"
 	"math"
+	"os"
+	"strings"
 
 	"github.com/twenty-III/gort/camera"
 	"github.com/twenty-III/gort/color"
@@ -12,16 +15,18 @@ import (
 )
 
 type Render struct {
-	width   int
-	height  int
-	sampler sampler.Sampler
+	width      int
+	height     int
+	sampler    sampler.Sampler
+	onProgress func(done, total int)
 }
 
 func New(opts ...Option) (*Render, error) {
 	r := &Render{
-		width:   1920,
-		height:  1080,
-		sampler: sampler.NewStratified(5),
+		width:      1920,
+		height:     1080,
+		sampler:    sampler.NewStratified(5),
+		onProgress: defaultProgress,
 	}
 
 	if err := r.Apply(opts...); err != nil {
@@ -69,6 +74,9 @@ func (r *Render) Render(w *world.World, c *camera.Camera) *Image {
 		for x := range r.width {
 			img.Set(x, y, r.sampler.Sample(x, y, eval))
 		}
+		if r.onProgress != nil {
+			r.onProgress(y+1, r.height)
+		}
 	}
 
 	return img
@@ -100,4 +108,18 @@ func rayColor(ray geom.Ray, w *world.World) color.Color {
 	}
 
 	return w.Background(ray)
+}
+
+func defaultProgress(done, total int) {
+	if total <= 0 {
+		return
+	}
+	const barWidth = 30
+	filled := done * barWidth / total
+	pct := done * 100 / total
+	bar := strings.Repeat("=", filled) + strings.Repeat(" ", barWidth-filled)
+	fmt.Fprintf(os.Stderr, "\r[%s] %3d%% (%d/%d)", bar, pct, done, total)
+	if done == total {
+		fmt.Fprintln(os.Stderr)
+	}
 }

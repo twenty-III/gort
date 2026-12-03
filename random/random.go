@@ -24,6 +24,10 @@ func (r *RNG) Float64() float64 {
 	return float64(r.pcg.Uint64()>>11) * (1.0 / (1 << 53))
 }
 
+func (r *RNG) RangeFloat64(min, max float64) float64 {
+	return min + (max-min)*r.Float64()
+}
+
 func mix64(z uint64) uint64 {
 	z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9
 	z = (z ^ (z >> 27)) * 0x94d049bb133111eb

@@ -39,7 +39,7 @@ func main() {
 
 	renderer, err := render.New(
 		render.WithSize(imageWidth, imageHeight),
-		render.WithSampler(sampler.NewStratified(4)),
+		render.WithSampler(sampler.NewStratified(10)),
 	)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "error creating renderer: %v\n", err)

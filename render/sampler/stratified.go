@@ -20,8 +20,8 @@ func (s Stratified) Sample(x, y int, eval EvalFunc) color.Color {
 
 	for sy := range s.grid {
 		for sx := range s.grid {
-			ox := float64(x) - 0.5 + float64(sx)*inv
-			oy := float64(y) - 0.5 + float64(sy)*inv
+			ox := float64(x) - 0.5 + (float64(sx)+0.5)*inv
+			oy := float64(y) - 0.5 + (float64(sy)+0.5)*inv
 			sum = sum.Add(eval(ox, oy))
 		}
 	}
