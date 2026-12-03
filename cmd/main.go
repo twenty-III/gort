@@ -7,6 +7,7 @@ import (
 	"github.com/twenty-III/gort/camera"
 	"github.com/twenty-III/gort/geom"
 	"github.com/twenty-III/gort/render"
+	"github.com/twenty-III/gort/render/sampler"
 	"github.com/twenty-III/gort/world"
 	"github.com/twenty-III/gort/world/object"
 )
@@ -36,7 +37,10 @@ func main() {
 		os.Exit(1)
 	}
 
-	renderer, err := render.New(render.WithSize(imageWidth, imageHeight))
+	renderer, err := render.New(
+		render.WithSize(imageWidth, imageHeight),
+		render.WithSampler(sampler.NewStratified(4)),
+	)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "error creating renderer: %v\n", err)
 		os.Exit(1)

@@ -1,5 +1,7 @@
 package render
 
+import "github.com/twenty-III/gort/render/sampler"
+
 type Option func(*Render)
 
 func WithSize(width, height int) Option {
@@ -9,8 +11,8 @@ func WithSize(width, height int) Option {
 	}
 }
 
-func WithSamples(samples int) Option {
+func WithSampler(s sampler.Sampler) Option {
 	return func(r *Render) {
-		r.samples = samples
+		r.sampler = s
 	}
 }
