@@ -18,13 +18,13 @@ func New(opts ...Option) (*World, error) {
 		objects:    object.Group{},
 		background: func(geom.Ray) color.Color { return color.Black },
 	}
-	if err := w.Apply(opts...); err != nil {
+	if err := w.Update(opts...); err != nil {
 		return nil, err
 	}
 	return w, nil
 }
 
-func (w *World) Apply(opts ...Option) error {
+func (w *World) Update(opts ...Option) error {
 	if w == nil {
 		return errors.New("world cannot be nil")
 	}

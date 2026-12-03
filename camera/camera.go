@@ -20,14 +20,14 @@ func New(opts ...Option) (*Camera, error) {
 		vfov:     90,
 	}
 
-	if err := c.Apply(opts...); err != nil {
+	if err := c.Update(opts...); err != nil {
 		return nil, err
 	}
 
 	return c, nil
 }
 
-func (c *Camera) Apply(opts ...Option) error {
+func (c *Camera) Update(opts ...Option) error {
 	if c == nil {
 		return errors.New("camera cannot be nil")
 	}

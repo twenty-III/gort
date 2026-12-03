@@ -23,14 +23,14 @@ func New(opts ...Option) (*Render, error) {
 		samples: 5,
 	}
 
-	if err := r.Apply(opts...); err != nil {
+	if err := r.Update(opts...); err != nil {
 		return nil, err
 	}
 
 	return r, nil
 }
 
-func (r *Render) Apply(opts ...Option) error {
+func (r *Render) Update(opts ...Option) error {
 	if r == nil {
 		return errors.New("render cannot be nil")
 	}
