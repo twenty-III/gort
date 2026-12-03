@@ -5,7 +5,6 @@ import (
 	"os"
 
 	"github.com/twenty-III/gort/camera"
-	"github.com/twenty-III/gort/canvas"
 	"github.com/twenty-III/gort/geom"
 	"github.com/twenty-III/gort/object"
 )
@@ -23,20 +22,16 @@ var world = object.NewGroup(
 )
 
 func main() {
-	img := canvas.NewImage(imageWidth, imageHeight)
-
-	cam := camera.New(
-		camera.WithFocus(2),
-		camera.WithHeight(3),
-	)
-
-	cam.Render(world, img)
-
-	fmt.Fprint(os.Stderr, "\nSaving image\n")
-	if err := img.Save(imagePath); err != nil {
-		fmt.Fprintf(os.Stderr, "error while saving image: %v\n", err)
-		return
+	cam := camera.Camera{
+		Position: geom.NewPoint3(0, 0, 0),
+		Focus:    2,
+		VFov:     90,
 	}
 
-	fmt.Fprint(os.Stderr, "Done\n")
+	img := cam.Capture(world, imageWidth, imageHeight)
+
+	if err := img.Save(imagePath); err != nil {
+		fmt.Fprintf(os.Stderr, "error saving image: %v\n", err)
+		os.Exit(1)
+	}
 }

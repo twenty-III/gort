@@ -1,4 +1,4 @@
-package canvas
+package camera
 
 import (
 	"bytes"
@@ -24,10 +24,6 @@ func NewImage(width, height int) *Image {
 		Height: height,
 		buf:    image.NewNRGBA(image.Rect(0, 0, width, height)),
 	}
-}
-
-func (i *Image) Dimensions() (width int, height int) {
-	return i.Width, i.Height
 }
 
 func (i *Image) Set(x, y int, c color.Color) {

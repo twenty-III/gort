@@ -1,9 +1,7 @@
 package camera
 
 import (
-	"fmt"
 	"math"
-	"os"
 
 	"github.com/twenty-III/gort/color"
 	"github.com/twenty-III/gort/geom"
@@ -11,80 +9,80 @@ import (
 )
 
 type Camera struct {
-	Focus    float64
-	Height   float64
 	Position geom.Point3
+	Focus    float64
+	VFov     float64
 }
 
-func New(opts ...Option) Camera {
-	c := defaultCam()
-	for _, opt := range opts {
-		opt(&c)
+func New() Camera {
+	return Camera{
+		Position: geom.NewPoint3(0, 0, 0),
+		Focus:    1,
+		VFov:     90,
 	}
-	return c
 }
 
-func (c Camera) Render(world object.Hitable, canvas Canvas) {
-	dimX, dimY := canvas.Dimensions()
-	width := c.Height * float64(dimX) / float64(dimY)
+func (c Camera) Capture(world object.Hitable, width, height int) *Image {
+	if width <= 0 || height <= 0 {
+		return NewImage(0, 0)
+	}
 
-	viewportU := geom.NewVec3(width, 0, 0)
-	viewportV := geom.NewVec3(0, -c.Height, 0)
+	img := NewImage(width, height)
+	vp := c.viewport(width, height)
 
-	pixelDeltaU := viewportU.Scale(1.0 / float64(dimX))
-	pixelDeltaV := viewportV.Scale(1.0 / float64(dimY))
-
-	viewportUpperLeft := c.Position.Move(
-		geom.Sum(
-			geom.NewVec3(0, 0, -c.Focus),
-			viewportU.Scale(-0.5),
-			viewportV.Scale(-0.5),
-		),
-	)
-
-	pixel00Loc := viewportUpperLeft.Move(
-		geom.Sum(
-			pixelDeltaU,
-			pixelDeltaV,
-		).Scale(0.5),
-	)
-
-	for i := range dimY {
-		fmt.Fprintf(os.Stderr, "\033[2K\rRendering: %v%%", 100*(i+1)/dimY)
-
-		for j := range dimX {
-			pixelCenter := pixel00Loc.Move(
-				geom.Sum(
-					pixelDeltaV.Scale(float64(i)),
-					pixelDeltaU.Scale(float64(j)),
-				),
-			)
-
-			rayDirection := pixelCenter.Sub(c.Position)
-			r := geom.NewRay(c.Position, rayDirection)
-
-			canvas.Set(j, i, rayColor(r, world))
+	for y := range height {
+		for x := range width {
+			ray := vp.ray(c.Position, x, y)
+			img.Set(x, y, rayColor(ray, world))
 		}
 	}
+
+	return img
 }
 
-func rayColor(r geom.Ray, world object.Hitable) color.Color {
-	// hit something
-	rec, ok := world.Hit(r, geom.NewInterval(0.001, math.Inf(1)))
+type viewport struct {
+	pixel00 geom.Point3
+	pixelDx geom.Vec3
+	pixelDy geom.Vec3
+}
+
+func (c Camera) viewport(width, height int) viewport {
+	viewportHeight := 2 * math.Tan(geom.DegToRad(c.VFov)/2)
+	viewportWidth := viewportHeight * (float64(width) / float64(height))
+
+	viewPortX := geom.NewVec3(viewportWidth, 0, 0)
+	viewPortY := geom.NewVec3(0, -viewportHeight, 0)
+
+	pixelDx := viewPortX.Scale(1.0 / float64(width))
+	pixelDy := viewPortY.Scale(1.0 / float64(height))
+
+	upperLeft := c.Position.Move(geom.Sum(
+		geom.NewVec3(0, 0, -c.Focus),
+		viewPortX.Scale(-0.5),
+		viewPortY.Scale(-0.5),
+	))
+	pixel00 := upperLeft.Move(
+		geom.Sum(pixelDx, pixelDy).Scale(0.5),
+	)
+
+	return viewport{
+		pixel00: pixel00,
+		pixelDx: pixelDx,
+		pixelDy: pixelDy,
+	}
+}
+
+func (vp viewport) ray(origin geom.Point3, x, y int) geom.Ray {
+	loc := vp.pixel00.Move(
+		vp.pixelDx.Scale(float64(x)).Add(vp.pixelDy.Scale(float64(y))),
+	)
+	return geom.NewRay(origin, loc.Sub(origin))
+}
+
+func rayColor(ray geom.Ray, world object.Hitable) color.Color {
+	hr, ok := world.Hit(ray, geom.NewInterval(0.001, math.Inf(1)))
 	if ok {
-		return color.RGB(rec.Normal.X+1, rec.Normal.Y+1, rec.Normal.Z+1).Scale(0.5)
+		return color.RGB(hr.Normal.X+1, hr.Normal.Y+1, hr.Normal.Z+1).Scale(0.5)
 	}
-
-	// hit nothing
-	unitDir := r.Direction.Norm()
-	a := 0.5 * (unitDir.Y + 1)
-	return color.White.Lerp(color.Pink, a)
-}
-
-func defaultCam() Camera {
-	return Camera{
-		Focus:    1,
-		Height:   2,
-		Position: geom.NewPoint3(0, 0, 0),
-	}
+	return color.Olive
 }
