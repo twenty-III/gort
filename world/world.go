@@ -5,18 +5,19 @@ import (
 
 	"github.com/twenty-III/gort/color"
 	"github.com/twenty-III/gort/geom"
+	"github.com/twenty-III/gort/world/background"
 	"github.com/twenty-III/gort/world/object"
 )
 
 type World struct {
 	objects    object.Hitable
-	background func(ray geom.Ray) color.Color
+	background background.BackgroundFunc
 }
 
 func New(opts ...Option) (*World, error) {
 	w := &World{
 		objects:    object.Group{},
-		background: func(geom.Ray) color.Color { return color.Black },
+		background: background.Solid(color.Black),
 	}
 
 	if err := w.Update(opts...); err != nil {

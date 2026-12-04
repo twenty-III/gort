@@ -5,17 +5,16 @@ import (
 	"os"
 
 	"github.com/twenty-III/gort/camera"
-	"github.com/twenty-III/gort/color"
 	"github.com/twenty-III/gort/geom"
 	"github.com/twenty-III/gort/render"
-	"github.com/twenty-III/gort/render/sampler"
 	"github.com/twenty-III/gort/world"
+	"github.com/twenty-III/gort/world/background"
 	"github.com/twenty-III/gort/world/object"
 )
 
 const (
-	imageWidth  = 800
-	imageHeight = 500
+	imageWidth  = 1920
+	imageHeight = 1080
 	imagePath   = "out/image.png"
 )
 
@@ -27,10 +26,7 @@ var sceneObjects = object.NewGroup(
 func main() {
 	scene, err := world.New(
 		world.WithObjects(sceneObjects),
-		world.WithBackground(func(ray geom.Ray) color.Color {
-			y := ray.Direction.Norm().Y
-			return color.Black.Lerp(color.Purple, y)
-		}),
+		world.WithBackground(background.Twilight()),
 	)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "error creating world: %v\n", err)
@@ -45,7 +41,7 @@ func main() {
 
 	renderer, err := render.New(
 		render.WithSize(imageWidth, imageHeight),
-		render.WithSampler(sampler.NewJittered(3)),
+		render.WithSampleGrid(5),
 		render.WithMaxDepth(10),
 	)
 	if err != nil {

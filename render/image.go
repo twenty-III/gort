@@ -27,10 +27,11 @@ func NewImage(width, height int) *Image {
 }
 
 func (i *Image) Set(x, y int, c color.Color) {
+	c = c.ToneMap()
 	i.buf.SetNRGBA(x, y, stdclr.NRGBA{
-		R: toByte(c.R),
-		G: toByte(c.G),
-		B: toByte(c.B),
+		R: uint8(c.R),
+		G: uint8(c.G),
+		B: uint8(c.B),
 		A: 255,
 	})
 }
@@ -46,8 +47,4 @@ func (i *Image) Save(path string) error {
 	}
 
 	return os.WriteFile(path, buf.Bytes(), 0o644)
-}
-
-func toByte(v float64) uint8 {
-	return uint8(255.999 * max(0, min(1, v)))
 }

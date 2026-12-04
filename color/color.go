@@ -32,6 +32,10 @@ func (c Color) Lerp(to Color, t float64) Color {
 	return c.Scale(1 - t).Add(to.Scale(t))
 }
 
+func (c Color) ToneMap() Color {
+	return RGB(c.R/(1+c.R), c.G/(1+c.G), c.B/(1+c.B))
+}
+
 func validChannel(v float64) bool {
 	return !math.IsNaN(v) && !math.IsInf(v, 0) && v >= 0
 }

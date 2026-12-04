@@ -1,22 +1,23 @@
 package geom
 
-import "github.com/twenty-III/gort/random"
+import (
+	"math"
+	"math/rand/v2"
+)
 
 func RandomVec3() Vec3 {
-	return NewVec3(random.Float64(), random.Float64(), random.Float64())
+	return NewVec3(rand.Float64(), rand.Float64(), rand.Float64())
 }
 
 func RandomRangeVec3(min, max float64) Vec3 {
-	return NewVec3(random.RangeFloat64(min, max), random.RangeFloat64(min, max), random.RangeFloat64(min, max))
+	return NewVec3(randRange(min, max), randRange(min, max), randRange(min, max))
 }
 
 func RandomUnitVec3() Vec3 {
-	for {
-		v := RandomRangeVec3(-1, 1)
-		if 0 < v.LenSq() && v.LenSq() <= 1 {
-			return v.Norm()
-		}
-	}
+	z := randRange(-1, 1)
+	phi := randRange(0, 2*math.Pi)
+	x := math.Sqrt(1 - z*z)
+	return NewVec3(x*math.Cos(phi), x*math.Sin(phi), z)
 }
 
 func RandomHemiUnitVec3(normal Vec3) Vec3 {
@@ -25,4 +26,8 @@ func RandomHemiUnitVec3(normal Vec3) Vec3 {
 		return v
 	}
 	return v.Neg()
+}
+
+func randRange(min, max float64) float64 {
+	return min + (max-min)*rand.Float64()
 }

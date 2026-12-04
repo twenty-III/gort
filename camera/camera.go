@@ -28,16 +28,10 @@ func New(opts ...Option) (*Camera, error) {
 }
 
 func (c *Camera) Update(opts ...Option) error {
-	if c == nil {
-		return errors.New("camera cannot be nil")
-	}
-
 	next := *c
 
 	for _, opt := range opts {
-		if opt != nil {
-			opt(&next)
-		}
+		opt(&next)
 	}
 
 	if err := next.validate(); err != nil {
@@ -50,10 +44,6 @@ func (c *Camera) Update(opts ...Option) error {
 }
 
 func (c *Camera) View(width, height int) View {
-	if c == nil || width <= 0 || height <= 0 || c.validate() != nil {
-		return View{}
-	}
-
 	viewportHeight := 2 * math.Tan(geom.DegToRad(c.vfov)/2) * c.focus
 	viewportWidth := viewportHeight * (float64(width) / float64(height))
 
@@ -81,10 +71,6 @@ func (c *Camera) View(width, height int) View {
 }
 
 func (c *Camera) validate() error {
-	if c == nil {
-		return errors.New("camera cannot be nil")
-	}
-
 	if err := c.position.Validate(); err != nil {
 		return errors.New("camera " + err.Error())
 	}

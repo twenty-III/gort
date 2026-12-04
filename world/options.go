@@ -1,8 +1,7 @@
 package world
 
 import (
-	"github.com/twenty-III/gort/color"
-	"github.com/twenty-III/gort/geom"
+	"github.com/twenty-III/gort/world/background"
 	"github.com/twenty-III/gort/world/object"
 )
 
@@ -14,7 +13,7 @@ func WithObjects(objs object.Hitable) Option {
 	}
 }
 
-func WithBackground(bg func(ray geom.Ray) color.Color) Option {
+func WithBackground(bg background.BackgroundFunc) Option {
 	return func(w *World) {
 		w.background = bg
 	}

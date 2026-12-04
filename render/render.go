@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"math/rand/v2"
 	"os"
 	"runtime"
 	"strings"
@@ -13,16 +14,13 @@ import (
 	"github.com/twenty-III/gort/camera"
 	"github.com/twenty-III/gort/color"
 	"github.com/twenty-III/gort/geom"
-	"github.com/twenty-III/gort/render/sampler"
 	"github.com/twenty-III/gort/world"
 )
 
 type Render struct {
 	width      int
 	height     int
-	sampler    sampler.Sampler
-	onProgress func(done, total int)
-	workers    int
+	sampleGrid int
 	maxDepth   int
 }
 
@@ -30,9 +28,7 @@ func New(opts ...Option) (*Render, error) {
 	r := &Render{
 		width:      1920,
 		height:     1080,
-		sampler:    sampler.NewNoAA(),
-		onProgress: defaultProgress,
-		workers:    runtime.GOMAXPROCS(0),
+		sampleGrid: 1,
 		maxDepth:   4,
 	}
 
@@ -47,9 +43,7 @@ func (r *Render) Update(opts ...Option) error {
 	next := *r
 
 	for _, opt := range opts {
-		if opt != nil {
-			opt(&next)
-		}
+		opt(&next)
 	}
 
 	if err := next.validate(); err != nil {
@@ -69,7 +63,7 @@ func (r *Render) Render(w *world.World, c *camera.Camera) *Image {
 		return rayColor(vp.Ray(ox, oy), w, r.maxDepth)
 	}
 
-	workers := min(r.workers, r.height)
+	workers := min(runtime.GOMAXPROCS(0), r.height)
 	var nextRow atomic.Int64
 	var doneRows int
 	var progMu sync.Mutex
@@ -84,15 +78,13 @@ func (r *Render) Render(w *world.World, c *camera.Camera) *Image {
 				}
 
 				for x := range r.width {
-					img.Set(x, y, r.sampler.Sample(x, y, eval))
+					img.Set(x, y, samplePixel(x, y, r.sampleGrid, eval))
 				}
 
-				if r.onProgress != nil {
-					progMu.Lock()
-					doneRows++
-					r.onProgress(doneRows, r.height)
-					progMu.Unlock()
-				}
+				progMu.Lock()
+				doneRows++
+				printProgress(doneRows, r.height)
+				progMu.Unlock()
 			}
 		})
 	}
@@ -106,16 +98,8 @@ func (r *Render) validate() error {
 		return errors.New("render size must be > 0")
 	}
 
-	if r.sampler == nil {
-		return errors.New("render sampler cannot be nil")
-	}
-
-	if err := r.sampler.Validate(); err != nil {
-		return err
-	}
-
-	if r.workers <= 0 {
-		return errors.New("workers size must be > 0")
+	if r.sampleGrid < 1 {
+		return errors.New("sample grid must be >= 1")
 	}
 
 	if r.maxDepth < 0 {
@@ -135,7 +119,22 @@ func rayColor(ray geom.Ray, w *world.World, mDepth int) color.Color {
 	return w.Background(ray)
 }
 
-func defaultProgress(done, total int) {
+func samplePixel(x, y, grid int, eval func(ox, oy float64) color.Color) color.Color {
+	inv := 1 / float64(grid)
+	sum := color.Black
+
+	for sy := range grid {
+		for sx := range grid {
+			ox := float64(x) - 0.5 + (float64(sx)+rand.Float64())*inv
+			oy := float64(y) - 0.5 + (float64(sy)+rand.Float64())*inv
+			sum = sum.Add(eval(ox, oy))
+		}
+	}
+
+	return sum.Scale(inv * inv)
+}
+
+func printProgress(done, total int) {
 	const barWidth = 50
 	filled := done * barWidth / total
 	pct := done * 100 / total
