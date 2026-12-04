@@ -1,6 +1,8 @@
 package object
 
 import (
+	"errors"
+	"fmt"
 	"math"
 
 	"github.com/twenty-III/gort/geom"
@@ -13,6 +15,16 @@ type Sphere struct {
 
 func NewSphere(radius float64, center geom.Point3) Sphere {
 	return Sphere{radius, center}
+}
+
+func (s Sphere) Validate() error {
+	if s.Radius == 0 || math.IsNaN(s.Radius) || math.IsInf(s.Radius, 0) {
+		return errors.New("sphere radius must be finite and nonzero")
+	}
+	if err := s.Center.Validate(); err != nil {
+		return fmt.Errorf("sphere center: %w", err)
+	}
+	return nil
 }
 
 func (s Sphere) Hit(ray geom.Ray, rayInterval geom.Interval) (HitRecord, bool) {

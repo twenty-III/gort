@@ -63,11 +63,8 @@ func (w *World) validate() error {
 	if w == nil {
 		return errors.New("world cannot be nil")
 	}
-	if w.objects == nil {
-		return errors.New("world objects cannot be nil")
-	}
 	if w.background == nil {
 		return errors.New("world background cannot be nil")
 	}
-	return nil
+	return w.objects.Validate()
 }

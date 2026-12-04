@@ -1,6 +1,8 @@
 package object
 
-import "github.com/twenty-III/gort/geom"
+import (
+	"github.com/twenty-III/gort/geom"
+)
 
 type HitRecord struct {
 	T      float64
@@ -9,4 +11,5 @@ type HitRecord struct {
 
 type Hitable interface {
 	Hit(ray geom.Ray, rayInterval geom.Interval) (HitRecord, bool)
+	Validate() error
 }

@@ -34,14 +34,14 @@ func New(opts ...Option) (*Render, error) {
 		workers:    runtime.GOMAXPROCS(0),
 	}
 
-	if err := r.Apply(opts...); err != nil {
+	if err := r.Update(opts...); err != nil {
 		return nil, err
 	}
 
 	return r, nil
 }
 
-func (r *Render) Apply(opts ...Option) error {
+func (r *Render) Update(opts ...Option) error {
 	if r == nil {
 		return errors.New("render cannot be nil")
 	}
@@ -123,14 +123,14 @@ func (r *Render) validate() error {
 	}
 
 	if r.workers <= 0 {
-		return errors.New("workers cannot be <= 0")
+		return errors.New("workers size must be > 0")
 	}
 
 	return nil
 }
 
 func rayColor(ray geom.Ray, w *world.World) color.Color {
-	if hr, ok := w.Hit(ray, geom.NewInterval(0.001, math.Inf(1))); ok {
+	if hr, ok := w.Hit(ray, geom.NewInterval(0, math.Inf(1))); ok {
 		return color.RGB(hr.Normal.X+1, hr.Normal.Y+1, hr.Normal.Z+1).Scale(0.5)
 	}
 
@@ -142,7 +142,7 @@ func defaultProgress(done, total int) {
 	filled := done * barWidth / total
 	pct := done * 100 / total
 	bar := strings.Repeat("=", filled) + strings.Repeat(" ", barWidth-filled)
-	fmt.Fprintf(os.Stderr, "\r[%s] %3d%% (%d/%d)", bar, pct, done, total)
+	fmt.Fprintf(os.Stderr, "\rRendering: [%s] %3d%%", bar, pct)
 	if done == total {
 		fmt.Fprintln(os.Stderr)
 	}

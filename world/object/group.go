@@ -1,11 +1,24 @@
 package object
 
-import "github.com/twenty-III/gort/geom"
+import (
+	"fmt"
+
+	"github.com/twenty-III/gort/geom"
+)
 
 type Group []Hitable
 
 func NewGroup(objs ...Hitable) Group {
 	return objs
+}
+
+func (g Group) Validate() error {
+	for i, obj := range g {
+		if err := obj.Validate(); err != nil {
+			return fmt.Errorf("group object %d: %w", i, err)
+		}
+	}
+	return nil
 }
 
 func (g Group) Hit(ray geom.Ray, rayInterval geom.Interval) (HitRecord, bool) {

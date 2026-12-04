@@ -13,8 +13,8 @@ import (
 )
 
 const (
-	imageWidth  = 1920
-	imageHeight = 1080
+	imageWidth  = 800
+	imageHeight = 500
 	imagePath   = "out/image.png"
 )
 
