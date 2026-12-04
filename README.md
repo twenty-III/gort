@@ -32,3 +32,8 @@ just sample <name>
 
 ### Our 1080P, 50*50 sampled, parallelly generated world (5.184 Billion rays traced)
 ![Our 1080P, 50*50 sampled, parallelly generated world (5.184 Billion rays traced)](samples/our_1080P_50*50_sampled_parallelly_generated_world_5.184_Billion_rays_traced.png)
+
+---
+
+### Our Clean Matte World
+![Our Clean Matte World](samples/home/mohit23/golang\samples/our_clean_matte_world.png)
