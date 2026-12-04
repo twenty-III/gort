@@ -28,3 +28,9 @@ func WithWorkers(n int) Option {
 		r.workers = n
 	}
 }
+
+func WithMaxDepth(d int) Option {
+	return func(r *Render) {
+		r.maxDepth = d
+	}
+}

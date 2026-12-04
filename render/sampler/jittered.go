@@ -16,14 +16,13 @@ func NewJittered(grid int) Jittered {
 }
 
 func (j Jittered) Sample(x, y int, eval EvalFunc) color.Color {
-	rng := random.New()
 	inv := 1 / float64(j.grid)
 	sum := color.Black
 
 	for sy := range j.grid {
 		for sx := range j.grid {
-			ox := float64(x) - 0.5 + (float64(sx)+rng.Float64())*inv
-			oy := float64(y) - 0.5 + (float64(sy)+rng.Float64())*inv
+			ox := float64(x) - 0.5 + (float64(sx)+random.Float64())*inv
+			oy := float64(y) - 0.5 + (float64(sy)+random.Float64())*inv
 			sum = sum.Add(eval(ox, oy))
 		}
 	}

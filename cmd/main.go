@@ -14,16 +14,12 @@ import (
 )
 
 const (
-	imageWidth  = 1920
-	imageHeight = 1080
+	imageWidth  = 800
+	imageHeight = 500
 	imagePath   = "out/image.png"
 )
 
 var sceneObjects = object.NewGroup(
-	object.NewSphere(0.2, geom.NewPoint3(0.4, 0.4, -0.5)),
-	object.NewSphere(0.2, geom.NewPoint3(-0.4, -0.4, -0.5)),
-	object.NewSphere(0.2, geom.NewPoint3(-0.4, 0.4, -0.5)),
-	object.NewSphere(0.2, geom.NewPoint3(0.4, -0.4, -0.5)),
 	object.NewSphere(0.5, geom.NewPoint3(0, 0, -1)),
 	object.NewSphere(100, geom.NewPoint3(0, -100.5, -1)),
 )
@@ -33,7 +29,7 @@ func main() {
 		world.WithObjects(sceneObjects),
 		world.WithBackground(func(ray geom.Ray) color.Color {
 			y := ray.Direction.Norm().Y
-			return color.Black.Lerp(color.Violet, y)
+			return color.Black.Lerp(color.Purple, y)
 		}),
 	)
 	if err != nil {
@@ -49,7 +45,8 @@ func main() {
 
 	renderer, err := render.New(
 		render.WithSize(imageWidth, imageHeight),
-		render.WithSampler(sampler.NewStratified(50)),
+		render.WithSampler(sampler.NewJittered(3)),
+		render.WithMaxDepth(10),
 	)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "error creating renderer: %v\n", err)

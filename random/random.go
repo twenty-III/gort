@@ -1,31 +1,17 @@
 package random
 
-import (
-	"math/rand/v2"
-	"sync/atomic"
-)
+import "sync/atomic"
 
-var nextSeed atomic.Uint64
+var state atomic.Uint64
 
-type RNG struct {
-	pcg rand.PCG
+func Float64() float64 {
+	s := state.Add(1)
+	u := mix64(s * 0x9e3779b97f4a7c15)
+	return float64(u>>11) * (1.0 / (1 << 53))
 }
 
-func New() RNG {
-	s := nextSeed.Add(1)
-	h1 := mix64(s * 0x9e3779b97f4a7c15)
-	h2 := mix64(h1 ^ 0x94d049bb133111eb)
-	var r RNG
-	r.pcg.Seed(h1, h2)
-	return r
-}
-
-func (r *RNG) Float64() float64 {
-	return float64(r.pcg.Uint64()>>11) * (1.0 / (1 << 53))
-}
-
-func (r *RNG) RangeFloat64(min, max float64) float64 {
-	return min + (max-min)*r.Float64()
+func RangeFloat64(min, max float64) float64 {
+	return min + (max-min)*Float64()
 }
 
 func mix64(z uint64) uint64 {

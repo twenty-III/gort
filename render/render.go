@@ -23,6 +23,7 @@ type Render struct {
 	sampler    sampler.Sampler
 	onProgress func(done, total int)
 	workers    int
+	maxDepth   int
 }
 
 func New(opts ...Option) (*Render, error) {
@@ -32,6 +33,7 @@ func New(opts ...Option) (*Render, error) {
 		sampler:    sampler.NewNoAA(),
 		onProgress: defaultProgress,
 		workers:    runtime.GOMAXPROCS(0),
+		maxDepth:   4,
 	}
 
 	if err := r.Update(opts...); err != nil {
@@ -64,7 +66,7 @@ func (r *Render) Render(w *world.World, c *camera.Camera) *Image {
 	vp := c.View(r.width, r.height)
 
 	eval := func(ox, oy float64) color.Color {
-		return rayColor(vp.Ray(ox, oy), w)
+		return rayColor(vp.Ray(ox, oy), w, r.maxDepth)
 	}
 
 	workers := min(r.workers, r.height)
@@ -116,12 +118,18 @@ func (r *Render) validate() error {
 		return errors.New("workers size must be > 0")
 	}
 
+	if r.maxDepth < 0 {
+		return errors.New("max depth must be >= 0")
+	}
+
 	return nil
 }
 
-func rayColor(ray geom.Ray, w *world.World) color.Color {
-	if hr, ok := w.Hit(ray, geom.NewInterval(0, math.Inf(1))); ok {
-		return color.RGB(hr.Normal.X+1, hr.Normal.Y+1, hr.Normal.Z+1).Scale(0.5)
+func rayColor(ray geom.Ray, w *world.World, mDepth int) color.Color {
+	if mDepth > 0 {
+		if hr, ok := w.Hit(ray, geom.NewInterval(0, math.Inf(1))); ok {
+			return rayColor(geom.NewRay(ray.At(hr.T), geom.RandomHemiUnitVec3(hr.Normal)), w, mDepth-1)
+		}
 	}
 
 	return w.Background(ray)
