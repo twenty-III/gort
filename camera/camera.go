@@ -50,7 +50,7 @@ func (c *Camera) Update(opts ...Option) error {
 }
 
 func (c *Camera) View(width, height int) View {
-	if c == nil || width <= 0 || height <= 0 {
+	if c == nil || width <= 0 || height <= 0 || c.validate() != nil {
 		return View{}
 	}
 

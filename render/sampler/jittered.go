@@ -35,5 +35,6 @@ func (j Jittered) Validate() error {
 	if j.grid < 1 {
 		return errors.New("jittered grid must be >= 1")
 	}
+
 	return nil
 }

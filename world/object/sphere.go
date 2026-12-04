@@ -18,12 +18,14 @@ func NewSphere(radius float64, center geom.Point3) Sphere {
 }
 
 func (s Sphere) Validate() error {
-	if s.Radius == 0 || math.IsNaN(s.Radius) || math.IsInf(s.Radius, 0) {
-		return errors.New("sphere radius must be finite and nonzero")
+	if s.Radius <= 0 || math.IsNaN(s.Radius) || math.IsInf(s.Radius, 1) {
+		return errors.New("sphere radius must be finite and > 0")
 	}
+
 	if err := s.Center.Validate(); err != nil {
 		return fmt.Errorf("sphere center: %w", err)
 	}
+
 	return nil
 }
 

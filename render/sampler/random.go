@@ -32,5 +32,6 @@ func (r Random) Validate() error {
 	if r.samples < 1 {
 		return errors.New("random samples must be >= 1")
 	}
+
 	return nil
 }

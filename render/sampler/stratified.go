@@ -33,5 +33,6 @@ func (s Stratified) Validate() error {
 	if s.grid < 1 {
 		return errors.New("stratified grid must be >= 1")
 	}
+
 	return nil
 }

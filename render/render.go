@@ -42,10 +42,6 @@ func New(opts ...Option) (*Render, error) {
 }
 
 func (r *Render) Update(opts ...Option) error {
-	if r == nil {
-		return errors.New("render cannot be nil")
-	}
-
 	next := *r
 
 	for _, opt := range opts {
@@ -64,10 +60,6 @@ func (r *Render) Update(opts ...Option) error {
 }
 
 func (r *Render) Render(w *world.World, c *camera.Camera) *Image {
-	if r == nil || c == nil || r.validate() != nil {
-		return NewImage(0, 0)
-	}
-
 	img := NewImage(r.width, r.height)
 	vp := c.View(r.width, r.height)
 
@@ -75,11 +67,13 @@ func (r *Render) Render(w *world.World, c *camera.Camera) *Image {
 		return rayColor(vp.Ray(ox, oy), w)
 	}
 
-	var nextRow, doneRows atomic.Int64
+	workers := min(r.workers, r.height)
+	var nextRow atomic.Int64
+	var doneRows int
 	var progMu sync.Mutex
 	var wg sync.WaitGroup
 
-	for range r.workers {
+	for range workers {
 		wg.Go(func() {
 			for {
 				y := int(nextRow.Add(1) - 1)
@@ -92,9 +86,9 @@ func (r *Render) Render(w *world.World, c *camera.Camera) *Image {
 				}
 
 				if r.onProgress != nil {
-					d := int(doneRows.Add(1))
 					progMu.Lock()
-					r.onProgress(d, r.height)
+					doneRows++
+					r.onProgress(doneRows, r.height)
 					progMu.Unlock()
 				}
 			}
@@ -106,10 +100,6 @@ func (r *Render) Render(w *world.World, c *camera.Camera) *Image {
 }
 
 func (r *Render) validate() error {
-	if r == nil {
-		return errors.New("render cannot be nil")
-	}
-
 	if r.width <= 0 || r.height <= 0 {
 		return errors.New("render size must be > 0")
 	}
