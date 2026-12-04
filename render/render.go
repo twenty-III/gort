@@ -29,7 +29,7 @@ func New(opts ...Option) (*Render, error) {
 	r := &Render{
 		width:      1920,
 		height:     1080,
-		sampler:    sampler.NewStratified(5),
+		sampler:    sampler.NewNoAA(),
 		onProgress: defaultProgress,
 		workers:    runtime.GOMAXPROCS(0),
 	}
