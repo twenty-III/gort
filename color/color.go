@@ -33,7 +33,15 @@ func (c Color) Lerp(to Color, t float64) Color {
 }
 
 func (c Color) ToneMap() Color {
-	return RGB(c.R/(1+c.R), c.G/(1+c.G), c.B/(1+c.B))
+	return RGB(reinhard(c.R), reinhard(c.G), reinhard(c.B))
+}
+
+func (c Color) Gamma() Color {
+	return RGB(math.Sqrt(c.R), math.Sqrt(c.G), math.Sqrt(c.B))
+}
+
+func reinhard(v float64) float64 {
+	return v / (1 + v)
 }
 
 func validChannel(v float64) bool {

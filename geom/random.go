@@ -21,11 +21,7 @@ func RandomUnitVec3() Vec3 {
 }
 
 func RandomHemiUnitVec3(normal Vec3) Vec3 {
-	v := RandomUnitVec3()
-	if v.Dot(normal) > 0 {
-		return v
-	}
-	return v.Neg()
+	return normal.Add(RandomUnitVec3())
 }
 
 func randRange(min, max float64) float64 {

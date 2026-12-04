@@ -110,10 +110,14 @@ func (r *Render) validate() error {
 }
 
 func rayColor(ray geom.Ray, w *world.World, mDepth int) color.Color {
-	if mDepth > 0 {
-		if hr, ok := w.Hit(ray, geom.NewInterval(0, math.Inf(1))); ok {
-			return rayColor(geom.NewRay(ray.At(hr.T), geom.RandomHemiUnitVec3(hr.Normal)), w, mDepth-1)
-		}
+	if mDepth <= 0 {
+		return color.Black
+	}
+
+	if hr, ok := w.Hit(ray, geom.NewInterval(0.001, math.Inf(1))); ok {
+		dir := geom.RandomHemiUnitVec3(hr.Normal)
+		nRay := geom.NewRay(ray.At(hr.T), dir)
+		return rayColor(nRay, w, mDepth-1).Scale(0.25)
 	}
 
 	return w.Background(ray)

@@ -5,6 +5,7 @@ import (
 	"image"
 	stdclr "image/color"
 	"image/png"
+	"math"
 	"os"
 	"path/filepath"
 
@@ -27,11 +28,11 @@ func NewImage(width, height int) *Image {
 }
 
 func (i *Image) Set(x, y int, c color.Color) {
-	c = c.ToneMap()
+	c = c.ToneMap().Gamma()
 	i.buf.SetNRGBA(x, y, stdclr.NRGBA{
-		R: uint8(c.R),
-		G: uint8(c.G),
-		B: uint8(c.B),
+		R: uint8(math.Round(255 * c.R)),
+		G: uint8(math.Round(255 * c.G)),
+		B: uint8(math.Round(255 * c.B)),
 		A: 255,
 	})
 }

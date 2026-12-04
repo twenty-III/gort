@@ -5,6 +5,7 @@ import (
 	"os"
 
 	"github.com/twenty-III/gort/camera"
+	"github.com/twenty-III/gort/color"
 	"github.com/twenty-III/gort/geom"
 	"github.com/twenty-III/gort/render"
 	"github.com/twenty-III/gort/world"
@@ -26,7 +27,7 @@ var sceneObjects = object.NewGroup(
 func main() {
 	scene, err := world.New(
 		world.WithObjects(sceneObjects),
-		world.WithBackground(background.Twilight()),
+		world.WithBackground(background.Gradient(color.White, color.SkyBlue)),
 	)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "error creating world: %v\n", err)
