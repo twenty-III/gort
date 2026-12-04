@@ -36,4 +36,4 @@ just sample <name>
 ---
 
 ### Our Clean Matte World
-![Our Clean Matte World](samples/home/mohit23/golang\samples/our_clean_matte_world.png)
+![Our Clean Matte World](samples/our_clean_matte_world.png)
