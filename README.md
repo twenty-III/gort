@@ -1,4 +1,4 @@
-# gort
+# GoRT
 
 A simple, zero dependency, raytracer written purely in Go.
 
