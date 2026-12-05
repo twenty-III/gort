@@ -8,5 +8,5 @@ bench:
     @go test -bench=. -benchmem -run='^$' ./...
 
 sample name:
-	@mkdir -p samples
-	@cp out/image.png "samples/{{name}}.png"
+	@mkdir -p gallery
+	@cp out/image.png "gallery/{{name}}.png"
