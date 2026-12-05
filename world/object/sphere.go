@@ -13,11 +13,15 @@ type Sphere struct {
 	Center geom.Point3
 }
 
-func NewSphere(radius float64, center geom.Point3) Sphere {
-	return Sphere{radius, center}
+func NewSphere(radius float64, center geom.Point3) *Sphere {
+	return &Sphere{radius, center}
 }
 
-func (s Sphere) Validate() error {
+func (s *Sphere) Validate() error {
+	if s == nil {
+		return errors.New("sphere cannot be nil")
+	}
+
 	if s.Radius <= 0 || math.IsNaN(s.Radius) || math.IsInf(s.Radius, 1) {
 		return errors.New("sphere radius must be finite and > 0")
 	}
@@ -29,7 +33,7 @@ func (s Sphere) Validate() error {
 	return nil
 }
 
-func (s Sphere) Hit(ray geom.Ray, rayInterval geom.Interval) (HitRecord, bool) {
+func (s *Sphere) Hit(ray geom.Ray, rayInterval geom.Interval) (HitRecord, bool) {
 	oc := s.Center.Sub(ray.Origin)
 
 	a := ray.Direction.LenSq()

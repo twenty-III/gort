@@ -11,7 +11,7 @@ type View struct {
 	pixelDy geom.Vec3
 }
 
-func (v View) Ray(ox, oy float64) geom.Ray {
+func (v *View) Ray(ox, oy float64) geom.Ray {
 	loc := v.pixel00.Move(
 		v.pixelDx.Scale(ox).Add(v.pixelDy.Scale(oy)),
 	)

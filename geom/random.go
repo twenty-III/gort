@@ -1,7 +1,6 @@
 package geom
 
 import (
-	"math"
 	"math/rand/v2"
 )
 
@@ -14,14 +13,21 @@ func RandomRangeVec3(min, max float64) Vec3 {
 }
 
 func RandomUnitVec3() Vec3 {
-	z := randRange(-1, 1)
-	phi := randRange(0, 2*math.Pi)
-	x := math.Sqrt(1 - z*z)
-	return NewVec3(x*math.Cos(phi), x*math.Sin(phi), z)
+	for {
+		v := NewVec3(randRange(-1, 1), randRange(-1, 1), randRange(-1, 1))
+		if v.IsNear0() || v.LenSq() <= 1 {
+			return v
+		}
+	}
 }
 
 func RandomHemiUnitVec3(normal Vec3) Vec3 {
-	return normal.Add(RandomUnitVec3())
+	for {
+		dir := normal.Add(RandomUnitVec3())
+		if !dir.IsNear0() {
+			return dir
+		}
+	}
 }
 
 func randRange(min, max float64) float64 {

@@ -47,7 +47,7 @@ func main() {
 
 	renderer, err := render.New(
 		render.WithSize(imageWidth, imageHeight),
-		render.WithSampleGrid(10),
+		render.WithSampleGrid(25),
 		render.WithMaxDepth(20),
 	)
 	if err != nil {

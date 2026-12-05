@@ -1,6 +1,7 @@
 # GoRT
 
-A simple, zero dependency, raytracer written purely in Go.
+* A simple, zero dependency, raytracer written purely in Go.
+* I made this project to get some ground in how ray tracing actually works, without fighting the programming language, and once i am donw with that, i'll be switching to Cpp for further learnings.
 
 ## Usage
 

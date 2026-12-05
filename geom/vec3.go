@@ -1,6 +1,7 @@
 package geom
 
 import (
+	"errors"
 	"math"
 )
 
@@ -13,7 +14,12 @@ func NewVec3(x, y, z float64) Vec3 {
 }
 
 func (v Vec3) Validate() error {
-	return validateFinite3("vec3", v.X, v.Y, v.Z)
+	for _, c := range [3]float64{v.X, v.Y, v.Z} {
+		if math.IsNaN(c) || math.IsInf(c, 0) {
+			return errors.New("vec3 coordinates must be finite")
+		}
+	}
+	return nil
 }
 
 func (v Vec3) Len() float64 {
@@ -58,4 +64,8 @@ func (v Vec3) Cross(u Vec3) Vec3 {
 		v.Z*u.X-v.X*u.Z,
 		v.X*u.Y-v.Y*u.X,
 	)
+}
+
+func (v Vec3) IsNear0() bool {
+	return v.LenSq() < 1e-16
 }

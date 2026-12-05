@@ -1,5 +1,10 @@
 package geom
 
+import (
+	"errors"
+	"math"
+)
+
 type Point3 struct {
 	X, Y, Z float64
 }
@@ -9,7 +14,12 @@ func NewPoint3(x, y, z float64) Point3 {
 }
 
 func (p Point3) Validate() error {
-	return validateFinite3("point3", p.X, p.Y, p.Z)
+	for _, c := range [3]float64{p.X, p.Y, p.Z} {
+		if math.IsNaN(c) || math.IsInf(c, 0) {
+			return errors.New("point3 coordinates must be finite")
+		}
+	}
+	return nil
 }
 
 func (p Point3) Move(offset Vec3) Point3 {

@@ -43,7 +43,7 @@ func (c *Camera) Update(opts ...Option) error {
 	return nil
 }
 
-func (c *Camera) View(width, height int) View {
+func (c *Camera) View(width, height int) *View {
 	viewportHeight := 2 * math.Tan(geom.DegToRad(c.vfov)/2) * c.focus
 	viewportWidth := viewportHeight * (float64(width) / float64(height))
 
@@ -62,7 +62,7 @@ func (c *Camera) View(width, height int) View {
 		pixelDx.Add(pixelDy).Scale(0.5),
 	)
 
-	return View{
+	return &View{
 		origin:  c.position,
 		pixel00: pixel00,
 		pixelDx: pixelDx,
