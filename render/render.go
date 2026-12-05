@@ -102,25 +102,29 @@ func (r *Render) validate() error {
 		return errors.New("sample grid must be >= 1")
 	}
 
-	if r.maxDepth < 0 {
-		return errors.New("max depth must be >= 0")
+	if r.maxDepth <= 0 {
+		return errors.New("max depth must be > 0")
 	}
 
 	return nil
 }
 
 func rayColor(ray geom.Ray, w *world.World, mDepth int) color.Color {
-	if mDepth <= 0 {
-		return color.Black
+	scale := 1.0
+	const att = 0.25
+	hitRange := geom.NewInterval(0.001, math.Inf(1))
+
+	for range mDepth {
+		hr, ok := w.Hit(ray, hitRange)
+		if !ok {
+			break
+		}
+
+		ray = geom.NewRay(ray.At(hr.T), geom.RandomHemiUnitVec3(hr.Normal))
+		scale *= att
 	}
 
-	if hr, ok := w.Hit(ray, geom.NewInterval(0.001, math.Inf(1))); ok {
-		dir := geom.RandomHemiUnitVec3(hr.Normal)
-		nRay := geom.NewRay(ray.At(hr.T), dir)
-		return rayColor(nRay, w, mDepth-1).Scale(0.25)
-	}
-
-	return w.Background(ray)
+	return w.Background(ray).Scale(scale)
 }
 
 func samplePixel(x, y, grid int, eval func(ox, oy float64) color.Color) color.Color {
