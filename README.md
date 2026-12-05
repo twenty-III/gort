@@ -36,7 +36,6 @@ just sample <name>
 ---
 
 ### Our Scary Alien World (it was a bug)
-Came from an error, looked nice, so it stayed.
 
 ![Our Scary Alien World (it was a bug)](samples/our_scary_alien_world_(it_was_a_bug).png)
 
