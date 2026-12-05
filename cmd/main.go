@@ -21,6 +21,8 @@ const (
 
 var sceneObjects = object.NewGroup(
 	object.NewSphere(0.5, geom.NewPoint3(0, 0, -1)),
+	object.NewSphere(0.2, geom.NewPoint3(0.7, -0.3, -0.8)),
+	object.NewSphere(0.2, geom.NewPoint3(-0.7, -0.3, -0.8)),
 	object.NewSphere(100, geom.NewPoint3(0, -100.5, -1)),
 )
 
@@ -34,7 +36,10 @@ func main() {
 		os.Exit(1)
 	}
 
-	cam, err := camera.New()
+	cam, err := camera.New(
+		camera.WithVFov(25),
+		camera.WithPosition(geom.NewPoint3(0, 0, 2)),
+	)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "error creating camera: %v\n", err)
 		os.Exit(1)
@@ -42,8 +47,8 @@ func main() {
 
 	renderer, err := render.New(
 		render.WithSize(imageWidth, imageHeight),
-		render.WithSampleGrid(5),
-		render.WithMaxDepth(10),
+		render.WithSampleGrid(10),
+		render.WithMaxDepth(20),
 	)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "error creating renderer: %v\n", err)

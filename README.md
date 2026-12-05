@@ -35,5 +35,17 @@ just sample <name>
 
 ---
 
+### Our Scary Alien World (it was a bug)
+Came from an error, looked nice, so it stayed.
+
+![Our Scary Alien World (it was a bug)](samples/our_scary_alien_world_(it_was_a_bug).png)
+
+---
+
 ### Our Clean Matte World
 ![Our Clean Matte World](samples/our_clean_matte_world.png)
+
+---
+
+### Our 1080p, 10*10 sampled with 20 ray bound depth world with tiny sibling
+![Our 1080p, 10*10 sampled with 20 ray bound depth world with tiny sibling](samples/our_1080p_10*10_sampled_with_20_ray_bound_depth_world_with_tiny_sibling.png)
