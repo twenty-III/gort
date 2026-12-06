@@ -47,8 +47,8 @@ func main() {
 
 	renderer, err := render.New(
 		render.WithSize(imageWidth, imageHeight),
-		render.WithSampleGrid(25),
-		render.WithMaxDepth(20),
+		render.WithSampleGrid(5),
+		render.WithMaxDepth(10),
 	)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "error creating renderer: %v\n", err)
