@@ -7,7 +7,7 @@ import (
 
 type Option func(*World)
 
-func WithObjects(objs object.Hitable) Option {
+func WithObjects(objs []object.Hitable) Option {
 	return func(w *World) {
 		w.objects = objs
 	}

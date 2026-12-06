@@ -8,13 +8,13 @@ import (
 )
 
 type World struct {
-	objects    object.Hitable
+	objects    []object.Hitable
 	background background.BackgroundFunc
 }
 
 func New(opts ...Option) (*World, error) {
 	w := &World{
-		objects:    object.Group{},
+		objects:    []object.Hitable{},
 		background: background.Solid(color.Black),
 	}
 
@@ -26,7 +26,18 @@ func New(opts ...Option) (*World, error) {
 }
 
 func (w *World) Hit(ray geom.Ray, rayInterval geom.Interval) (object.HitRecord, bool) {
-	return w.objects.Hit(ray, rayInterval)
+	isHitting := false
+	var closest object.HitRecord
+
+	for _, gi := range w.objects {
+		if rec, ok := gi.Hit(ray, rayInterval); ok {
+			closest = rec
+			isHitting = true
+			rayInterval.Max = rec.T
+		}
+	}
+
+	return closest, isHitting
 }
 
 func (w *World) Background(ray geom.Ray) color.Color {

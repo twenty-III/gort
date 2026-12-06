@@ -1,6 +1,9 @@
 package world
 
-import "errors"
+import (
+	"errors"
+	"slices"
+)
 
 func (w *World) Update(opts ...Option) error {
 	if w == nil {
@@ -22,7 +25,7 @@ func (w *World) Update(opts ...Option) error {
 }
 
 func (w *World) validate() error {
-	if w.objects == nil {
+	if w.objects == nil || slices.Contains(w.objects, nil) {
 		return errors.New("world objects cannot be nil")
 	}
 
@@ -30,5 +33,5 @@ func (w *World) validate() error {
 		return errors.New("world background cannot be nil")
 	}
 
-	return w.objects.Validate()
+	return nil
 }

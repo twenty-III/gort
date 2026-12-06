@@ -18,10 +18,6 @@ func NewSphere(radius float64, center geom.Point3) *Sphere {
 }
 
 func (s *Sphere) Validate() error {
-	if s == nil {
-		return errors.New("sphere cannot be nil")
-	}
-
 	if s.Radius <= 0 || math.IsNaN(s.Radius) || math.IsInf(s.Radius, 1) {
 		return errors.New("sphere radius must be finite and > 0")
 	}
