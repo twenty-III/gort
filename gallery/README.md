@@ -30,3 +30,8 @@ Rendered outputs from `gort`.
 
 ### Our 1080p, 10*10 sampled with 20 ray bound depth world with tiny sibling
 ![Our 1080p, 10*10 sampled with 20 ray bound depth world with tiny sibling](our_1080p_10*10_sampled_with_20_ray_bound_depth_world_with_tiny_sibling.png)
+
+---
+
+### Our Colorful World
+![Our Colorful World](our_colorful_world.png)
