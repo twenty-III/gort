@@ -10,7 +10,8 @@ import (
 	"github.com/twenty-III/gort/render"
 	"github.com/twenty-III/gort/world"
 	"github.com/twenty-III/gort/world/background"
-	"github.com/twenty-III/gort/world/object"
+	"github.com/twenty-III/gort/world/materials"
+	"github.com/twenty-III/gort/world/shapes"
 )
 
 const (
@@ -19,17 +20,17 @@ const (
 	imagePath   = "out/image.png"
 )
 
-var sceneObjects = []object.Hitable{
-	object.NewSphere(0.5, geom.NewPoint3(0, 0, -1)),
-	object.NewSphere(0.2, geom.NewPoint3(0.7, -0.3, -0.8)),
-	object.NewSphere(0.2, geom.NewPoint3(-0.7, -0.3, -0.8)),
-	object.NewSphere(100, geom.NewPoint3(0, -100.5, -1)),
+var sceneObjects = []world.Object{
+	world.NewObject(shapes.NewSphere(geom.NewPoint3(0, 0, -1), 0.5), materials.NewLambertian(color.Orange)),
+	world.NewObject(shapes.NewSphere(geom.NewPoint3(0.7, -0.3, -0.8), 0.2), materials.NewLambertian(color.Red)),
+	world.NewObject(shapes.NewSphere(geom.NewPoint3(-0.7, -0.3, -0.8), 0.2), materials.NewLambertian(color.Pink)),
+	world.NewObject(shapes.NewSphere(geom.NewPoint3(0, -100.5, -1), 100), materials.NewLambertian(color.Green)),
 }
 
 func main() {
 	scene, err := world.New(
 		world.WithObjects(sceneObjects),
-		world.WithBackground(background.Gradient(color.White, color.SkyBlue)),
+		world.WithBackground(background.Gradient(color.White, color.DarkGray)),
 	)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "error creating world: %v\n", err)

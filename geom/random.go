@@ -15,7 +15,7 @@ func RandomRangeVec3(min, max float64) Vec3 {
 func RandomUnitVec3() Vec3 {
 	for {
 		v := NewVec3(randRange(-1, 1), randRange(-1, 1), randRange(-1, 1))
-		if v.IsNear0() || v.LenSq() <= 1 {
+		if !v.IsNear0() || v.LenSq() <= 1 {
 			return v
 		}
 	}

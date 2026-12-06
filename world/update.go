@@ -2,14 +2,10 @@ package world
 
 import (
 	"errors"
-	"slices"
+	"fmt"
 )
 
 func (w *World) Update(opts ...Option) error {
-	if w == nil {
-		return errors.New("world cannot be nil")
-	}
-
 	next := *w
 	for _, opt := range opts {
 		opt(&next)
@@ -25,12 +21,18 @@ func (w *World) Update(opts ...Option) error {
 }
 
 func (w *World) validate() error {
-	if w.objects == nil || slices.Contains(w.objects, nil) {
+	if w.objects == nil {
 		return errors.New("world objects cannot be nil")
 	}
 
 	if w.background == nil {
 		return errors.New("world background cannot be nil")
+	}
+
+	for i, obj := range w.objects {
+		if err := obj.Validate(); err != nil {
+			return fmt.Errorf("world object %d: %w", i, err)
+		}
 	}
 
 	return nil

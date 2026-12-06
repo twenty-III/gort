@@ -24,6 +24,10 @@ func (c Color) Add(o Color) Color {
 	return RGB(c.R+o.R, c.G+o.G, c.B+o.B)
 }
 
+func (c Color) Dot(o Color) Color {
+	return RGB(c.R*o.R, c.G*o.G, c.B*o.B)
+}
+
 func (c Color) Scale(f float64) Color {
 	return RGB(f*c.R, f*c.G, f*c.B)
 }

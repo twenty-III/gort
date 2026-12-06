@@ -2,8 +2,6 @@ package render
 
 type Option func(*Render)
 
-type ProgressFunc func(done, total int)
-
 func WithSize(width, height int) Option {
 	return func(r *Render) {
 		r.width = width

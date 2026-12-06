@@ -68,21 +68,25 @@ func (r *Render) Render(w *world.World, c *camera.Camera) *Image {
 }
 
 func rayColor(ray geom.Ray, w *world.World, mDepth int) color.Color {
-	scale := 1.0
-	const att = 0.25
+	att := color.White
 	hitRange := geom.NewInterval(0.001, math.Inf(1))
 
 	for range mDepth {
-		hr, ok := w.Hit(ray, hitRange)
+		sf, ok := w.Intersect(ray, hitRange)
 		if !ok {
-			break
+			return w.Background(ray).Dot(att)
 		}
 
-		ray = geom.NewRay(ray.At(hr.T), geom.RandomHemiUnitVec3(hr.Normal))
-		scale *= att
+		sr, ok := sf.Scatter(ray)
+		if !ok {
+			return color.Black
+		}
+
+		ray = sr.ScatteredRay
+		att = att.Dot(sr.Attenuation)
 	}
 
-	return w.Background(ray).Scale(scale)
+	return color.Black
 }
 
 func samplePixel(x, y, grid int, eval func(ox, oy float64) color.Color) color.Color {

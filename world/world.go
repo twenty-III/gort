@@ -3,19 +3,21 @@ package world
 import (
 	"github.com/twenty-III/gort/color"
 	"github.com/twenty-III/gort/geom"
-	"github.com/twenty-III/gort/world/background"
-	"github.com/twenty-III/gort/world/object"
 )
 
+type BackgroundFunc func(ray geom.Ray) color.Color
+
 type World struct {
-	objects    []object.Hitable
-	background background.BackgroundFunc
+	objects    []Object
+	background BackgroundFunc
 }
 
 func New(opts ...Option) (*World, error) {
 	w := &World{
-		objects:    []object.Hitable{},
-		background: background.Solid(color.Black),
+		objects: []Object{},
+		background: func(geom.Ray) color.Color {
+			return color.Black
+		},
 	}
 
 	if err := w.Update(opts...); err != nil {
@@ -25,19 +27,28 @@ func New(opts ...Option) (*World, error) {
 	return w, nil
 }
 
-func (w *World) Hit(ray geom.Ray, rayInterval geom.Interval) (object.HitRecord, bool) {
+func (w *World) Intersect(ray geom.Ray, rayInterval geom.Interval) (Surface, bool) {
 	isHitting := false
-	var closest object.HitRecord
+	var closestHit Hit
+	var closestMat Material
 
-	for _, gi := range w.objects {
-		if rec, ok := gi.Hit(ray, rayInterval); ok {
-			closest = rec
+	for _, obj := range w.objects {
+		if hit, ok := obj.Shape.Hit(ray, rayInterval); ok {
+			closestHit = hit
+			closestMat = obj.Material
 			isHitting = true
-			rayInterval.Max = rec.T
+			rayInterval.Max = hit.T
 		}
 	}
 
-	return closest, isHitting
+	if !isHitting {
+		return Surface{}, false
+	}
+
+	return Surface{
+		Hit: closestHit,
+		mat: closestMat,
+	}, true
 }
 
 func (w *World) Background(ray geom.Ray) color.Color {

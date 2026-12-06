@@ -67,5 +67,6 @@ func (v Vec3) Cross(u Vec3) Vec3 {
 }
 
 func (v Vec3) IsNear0() bool {
-	return v.LenSq() < 1e-16
+	lim := 1e-8
+	return v.X <= lim && v.Y <= lim && v.Z <= lim
 }
