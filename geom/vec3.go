@@ -1,8 +1,8 @@
 package geom
 
 import (
-	"errors"
 	"math"
+	"math/rand/v2"
 )
 
 type Vec3 struct {
@@ -14,12 +14,7 @@ func NewVec3(x, y, z float64) Vec3 {
 }
 
 func (v Vec3) Validate() error {
-	for _, c := range [3]float64{v.X, v.Y, v.Z} {
-		if math.IsNaN(c) || math.IsInf(c, 0) {
-			return errors.New("vec3 coordinates must be finite")
-		}
-	}
-	return nil
+	return validateFinite3("vec3", v.X, v.Y, v.Z)
 }
 
 func (v Vec3) Len() float64 {
@@ -66,7 +61,36 @@ func (v Vec3) Cross(u Vec3) Vec3 {
 	)
 }
 
+const nearZeroEps = 1e-8
+
 func (v Vec3) IsNear0() bool {
-	lim := 1e-8
-	return v.X <= lim && v.Y <= lim && v.Z <= lim
+	return math.Abs(v.X) < nearZeroEps &&
+		math.Abs(v.Y) < nearZeroEps &&
+		math.Abs(v.Z) < nearZeroEps
+}
+
+func RandomVec3() Vec3 {
+	return NewVec3(rand.Float64(), rand.Float64(), rand.Float64())
+}
+
+func RandomRangeVec3(min, max float64) Vec3 {
+	return RandomVec3().Scale(max - min).Add(NewVec3(min, min, min))
+}
+
+func RandomUnitVec3() Vec3 {
+	for {
+		v := RandomRangeVec3(-1, 1)
+		lenSq := v.LenSq()
+		if 1e-160 < lenSq && lenSq <= 1 {
+			return v.Scale(1 / math.Sqrt(lenSq))
+		}
+	}
+}
+
+func RandomHemiUnitVec3(normal Vec3) Vec3 {
+	dir := normal.Add(RandomUnitVec3())
+	if dir.IsNear0() {
+		return normal
+	}
+	return dir
 }
