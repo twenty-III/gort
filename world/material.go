@@ -12,4 +12,5 @@ type ScatterRecord struct {
 
 type Material interface {
 	Scatter(rayIn geom.Ray, hit Hit) (ScatterRecord, bool)
+	Validate() error
 }

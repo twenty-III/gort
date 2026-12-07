@@ -21,8 +21,8 @@ const (
 )
 
 var sceneObjects = []world.Object{
-	world.NewObject(shapes.NewSphere(geom.NewPoint3(0, 0, -1), 0.5), materials.NewMetal(color.Gray)),
-	world.NewObject(shapes.NewSphere(geom.NewPoint3(0.7, -0.3, -0.8), 0.2), materials.NewLambertian(color.Purple)),
+	world.NewObject(shapes.NewSphere(geom.NewPoint3(0, 0, -1), 0.5), materials.NewMetal(0.1, color.Gray)),
+	world.NewObject(shapes.NewSphere(geom.NewPoint3(0.7, -0.3, -0.8), 0.2), materials.NewLambertian(color.Teal)),
 	world.NewObject(shapes.NewSphere(geom.NewPoint3(-0.7, -0.3, -0.8), 0.2), materials.NewLambertian(color.Lime)),
 	world.NewObject(shapes.NewSphere(geom.NewPoint3(0, -100.5, -1), 100), materials.NewLambertian(color.DarkGray)),
 }
@@ -48,8 +48,8 @@ func main() {
 
 	renderer, err := render.New(
 		render.WithSize(imageWidth, imageHeight),
-		render.WithSampleGrid(8),
-		render.WithMaxDepth(10),
+		render.WithSampleGrid(10),
+		render.WithMaxDepth(20),
 	)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "error creating renderer: %v\n", err)
