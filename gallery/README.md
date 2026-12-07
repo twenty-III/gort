@@ -2,6 +2,8 @@
 
 Rendered outputs from `gort`.
 
+After looking at these samples, if you are wondering that what do these even means, like a random sphere in some random place, and sometimes it looks like glass, sometimes fuzzy etc etc. So let me give you some context, actually the images you see below are 100% made by my code and every single pixel is them is controlled by me. Their is no Sphere package that i imported and called, sphere.Draw() or anything like that. Basically the reason these samples are shown off eventho they look nonsensical, is its made absolutely from scrath by me.
+
 ### Our First World
 ![Our First World](our_first_world.png)
 
