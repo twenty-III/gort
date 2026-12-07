@@ -11,7 +11,7 @@ type Lambertian struct {
 }
 
 func NewLambertian(attenuation color.Color) *Lambertian {
-	return &Lambertian{Attenuation: attenuation}
+	return &Lambertian{attenuation}
 }
 
 func (l *Lambertian) Scatter(rayIn geom.Ray, hit world.Hit) (world.ScatterRecord, bool) {

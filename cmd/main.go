@@ -21,16 +21,16 @@ const (
 )
 
 var sceneObjects = []world.Object{
-	world.NewObject(shapes.NewSphere(geom.NewPoint3(0, 0, -1), 0.5), materials.NewLambertian(color.Orange)),
-	world.NewObject(shapes.NewSphere(geom.NewPoint3(0.7, -0.3, -0.8), 0.2), materials.NewLambertian(color.Red)),
-	world.NewObject(shapes.NewSphere(geom.NewPoint3(-0.7, -0.3, -0.8), 0.2), materials.NewLambertian(color.Pink)),
-	world.NewObject(shapes.NewSphere(geom.NewPoint3(0, -100.5, -1), 100), materials.NewLambertian(color.Green)),
+	world.NewObject(shapes.NewSphere(geom.NewPoint3(0, 0, -1), 0.5), materials.NewMetal(color.Gray)),
+	world.NewObject(shapes.NewSphere(geom.NewPoint3(0.7, -0.3, -0.8), 0.2), materials.NewLambertian(color.Purple)),
+	world.NewObject(shapes.NewSphere(geom.NewPoint3(-0.7, -0.3, -0.8), 0.2), materials.NewLambertian(color.Lime)),
+	world.NewObject(shapes.NewSphere(geom.NewPoint3(0, -100.5, -1), 100), materials.NewLambertian(color.DarkGray)),
 }
 
 func main() {
 	scene, err := world.New(
 		world.WithObjects(sceneObjects),
-		world.WithBackground(background.Gradient(color.White, color.DarkGray)),
+		world.WithBackground(background.Solid(color.SkyBlue)),
 	)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "error creating world: %v\n", err)
@@ -48,8 +48,8 @@ func main() {
 
 	renderer, err := render.New(
 		render.WithSize(imageWidth, imageHeight),
-		render.WithSampleGrid(10),
-		render.WithMaxDepth(20),
+		render.WithSampleGrid(8),
+		render.WithMaxDepth(10),
 	)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "error creating renderer: %v\n", err)

@@ -35,3 +35,8 @@ Rendered outputs from `gort`.
 
 ### Our Colorful World
 ![Our Colorful World](our_colorful_world.png)
+
+---
+
+### Our Shiny World
+![Our Shiny World](our_shiny_world.png)

@@ -61,9 +61,12 @@ func (v Vec3) Cross(u Vec3) Vec3 {
 	)
 }
 
-const nearZeroEps = 1e-8
+func (v Vec3) Reflect(normal Vec3) Vec3 {
+	return v.Sub(normal.Scale(2 * normal.Dot(v)))
+}
 
 func (v Vec3) IsNear0() bool {
+	const nearZeroEps = 1e-8
 	return math.Abs(v.X) < nearZeroEps &&
 		math.Abs(v.Y) < nearZeroEps &&
 		math.Abs(v.Z) < nearZeroEps
