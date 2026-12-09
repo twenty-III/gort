@@ -10,8 +10,8 @@ import (
 	"github.com/twenty-III/gort/render"
 	"github.com/twenty-III/gort/world"
 	"github.com/twenty-III/gort/world/background"
-	"github.com/twenty-III/gort/world/materials"
-	"github.com/twenty-III/gort/world/shapes"
+	"github.com/twenty-III/gort/world/material"
+	"github.com/twenty-III/gort/world/shape"
 )
 
 const (
@@ -21,10 +21,10 @@ const (
 )
 
 var sceneObjects = []world.Object{
-	world.NewObject(shapes.NewSphere(geom.NewPoint3(0, 0, -1), 0.5), materials.NewMetal(0.1, color.Gray)),
-	world.NewObject(shapes.NewSphere(geom.NewPoint3(0.7, -0.3, -0.8), 0.2), materials.NewLambertian(color.Teal)),
-	world.NewObject(shapes.NewSphere(geom.NewPoint3(-0.7, -0.3, -0.8), 0.2), materials.NewLambertian(color.Lime)),
-	world.NewObject(shapes.NewSphere(geom.NewPoint3(0, -100.5, -1), 100), materials.NewLambertian(color.DarkGray)),
+	world.NewObject(shape.NewSphere(geom.NewPoint3(0, 0, -1), 0.5), material.NewMetal(0.1, color.Gray)),
+	world.NewObject(shape.NewSphere(geom.NewPoint3(0.7, -0.3, -0.8), 0.2), material.NewLambertian(color.Teal)),
+	world.NewObject(shape.NewSphere(geom.NewPoint3(-0.7, -0.3, -0.8), 0.2), material.NewLambertian(color.Lime)),
+	world.NewObject(shape.NewSphere(geom.NewPoint3(0, -100.5, -1), 100), material.NewLambertian(color.DarkGray)),
 }
 
 func main() {
