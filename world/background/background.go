@@ -14,7 +14,7 @@ func Solid(c color.Color) world.BackgroundFunc {
 
 func Gradient(top, bottom color.Color) world.BackgroundFunc {
 	return func(ray geom.Ray) color.Color {
-		t := geom.Clamp01(0.5 * (ray.Direction.Norm().Y + 1))
+		t := geom.Clamp01(0.5 * (ray.Direction().Y + 1))
 		return bottom.Lerp(top, t)
 	}
 }

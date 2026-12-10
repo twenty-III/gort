@@ -1,7 +1,6 @@
 package color
 
 import (
-	"errors"
 	"math"
 )
 
@@ -11,13 +10,6 @@ type Color struct {
 
 func RGB(r, g, b float64) Color {
 	return Color{R: r, G: g, B: b}
-}
-
-func (c Color) Validate() error {
-	if !validChannel(c.R) || !validChannel(c.G) || !validChannel(c.B) {
-		return errors.New("color channels must be finite and >= 0")
-	}
-	return nil
 }
 
 func (c Color) Add(o Color) Color {
@@ -46,8 +38,4 @@ func (c Color) Gamma() Color {
 
 func reinhard(v float64) float64 {
 	return v / (1 + v)
-}
-
-func validChannel(v float64) bool {
-	return !math.IsNaN(v) && !math.IsInf(v, 0) && v >= 0
 }

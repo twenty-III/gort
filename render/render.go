@@ -21,7 +21,7 @@ type Render struct {
 	workers    int
 }
 
-func New(opts ...Option) (*Render, error) {
+func New(opts ...Option) *Render {
 	r := &Render{
 		width:      1920,
 		height:     1080,
@@ -30,11 +30,15 @@ func New(opts ...Option) (*Render, error) {
 		workers:    runtime.GOMAXPROCS(0),
 	}
 
-	if err := r.Update(opts...); err != nil {
-		return nil, err
-	}
+	r.Update(opts...)
 
-	return r, nil
+	return r
+}
+
+func (r *Render) Update(opts ...Option) {
+	for _, opt := range opts {
+		opt(r)
+	}
 }
 
 func (r *Render) Render(w *world.World, c *camera.Camera) *Image {
@@ -69,7 +73,7 @@ func (r *Render) Render(w *world.World, c *camera.Camera) *Image {
 
 func rayColor(ray geom.Ray, w *world.World, mDepth int) color.Color {
 	att := color.White
-	hitRange := geom.NewInterval(0.001, math.Inf(1))
+	hitRange := geom.NewInterval(0.000001, math.Inf(1))
 
 	for range mDepth {
 		sf, ok := w.Intersect(ray, hitRange)

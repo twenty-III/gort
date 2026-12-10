@@ -21,40 +21,28 @@ const (
 )
 
 var sceneObjects = []world.Object{
-	world.NewObject(shape.NewSphere(geom.NewPoint3(0, 0, -1), 0.5), material.NewMetal(0.1, color.Gray)),
-	world.NewObject(shape.NewSphere(geom.NewPoint3(0.7, -0.3, -0.8), 0.2), material.NewLambertian(color.Teal)),
-	world.NewObject(shape.NewSphere(geom.NewPoint3(-0.7, -0.3, -0.8), 0.2), material.NewLambertian(color.Lime)),
+	world.NewObject(shape.NewSphere(geom.NewPoint3(0, 0, -1), 0.5), material.NewLambertian(color.Gray)),
+	world.NewObject(shape.NewSphere(geom.NewPoint3(0.7, -0.3, -0.8), 0.2), material.NewDielectric(1.33)),
+	world.NewObject(shape.NewSphere(geom.NewPoint3(-0.7, -0.3, -0.8), 0.2), material.NewDielectric(1.33)),
 	world.NewObject(shape.NewSphere(geom.NewPoint3(0, -100.5, -1), 100), material.NewLambertian(color.DarkGray)),
 }
 
 func main() {
-	scene, err := world.New(
+	scene := world.New(
 		world.WithObjects(sceneObjects),
-		world.WithBackground(background.Solid(color.SkyBlue)),
+		world.WithBackground(background.Gradient(color.SkyBlue, color.Red)),
 	)
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "error creating world: %v\n", err)
-		os.Exit(1)
-	}
 
-	cam, err := camera.New(
+	cam := camera.New(
 		camera.WithVFov(25),
 		camera.WithPosition(geom.NewPoint3(0, 0, 2)),
 	)
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "error creating camera: %v\n", err)
-		os.Exit(1)
-	}
 
-	renderer, err := render.New(
+	renderer := render.New(
 		render.WithSize(imageWidth, imageHeight),
 		render.WithSampleGrid(10),
 		render.WithMaxDepth(20),
 	)
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "error creating renderer: %v\n", err)
-		os.Exit(1)
-	}
 
 	img := renderer.Render(scene, cam)
 

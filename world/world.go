@@ -12,7 +12,7 @@ type World struct {
 	background BackgroundFunc
 }
 
-func New(opts ...Option) (*World, error) {
+func New(opts ...Option) *World {
 	w := &World{
 		objects: []Object{},
 		background: func(geom.Ray) color.Color {
@@ -20,11 +20,15 @@ func New(opts ...Option) (*World, error) {
 		},
 	}
 
-	if err := w.Update(opts...); err != nil {
-		return nil, err
-	}
+	w.Update(opts...)
 
-	return w, nil
+	return w
+}
+
+func (w *World) Update(opts ...Option) {
+	for _, opt := range opts {
+		opt(w)
+	}
 }
 
 func (w *World) Intersect(ray geom.Ray, rayInterval geom.Interval) (Surface, bool) {

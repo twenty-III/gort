@@ -13,36 +13,8 @@ func NewVec3(x, y, z float64) Vec3 {
 	return Vec3{X: x, Y: y, Z: z}
 }
 
-func (v Vec3) Validate() error {
-	return validateFinite3("vec3", v.X, v.Y, v.Z)
-}
-
-func (v Vec3) Len() float64 {
-	return math.Sqrt(v.LenSq())
-}
-
-func (v Vec3) LenSq() float64 {
-	return v.X*v.X + v.Y*v.Y + v.Z*v.Z
-}
-
-func (v Vec3) Neg() Vec3 {
-	return NewVec3(-v.X, -v.Y, -v.Z)
-}
-
-func (v Vec3) Norm() Vec3 {
-	l := v.Len()
-	if l == 0 {
-		return Vec3{}
-	}
-	return v.Scale(1 / l)
-}
-
 func (v Vec3) Add(u Vec3) Vec3 {
 	return NewVec3(v.X+u.X, v.Y+u.Y, v.Z+u.Z)
-}
-
-func (v Vec3) Sub(u Vec3) Vec3 {
-	return NewVec3(v.X-u.X, v.Y-u.Y, v.Z-u.Z)
 }
 
 func (v Vec3) Scale(f float64) Vec3 {
@@ -61,8 +33,24 @@ func (v Vec3) Cross(u Vec3) Vec3 {
 	)
 }
 
-func (v Vec3) Reflect(normal Vec3) Vec3 {
-	return v.Sub(normal.Scale(2 * normal.Dot(v)))
+func (v Vec3) Neg() Vec3 {
+	return v.Scale(-1)
+}
+
+func (v Vec3) LenSq() float64 {
+	return v.Dot(v)
+}
+
+func (v Vec3) Len() float64 {
+	return math.Sqrt(v.LenSq())
+}
+
+func (v Vec3) Norm() Vec3 {
+	return v.Scale(1 / v.Len())
+}
+
+func (v Vec3) Sub(u Vec3) Vec3 {
+	return v.Add(u.Neg())
 }
 
 func (v Vec3) IsNear0() bool {

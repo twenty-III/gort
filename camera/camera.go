@@ -12,18 +12,22 @@ type Camera struct {
 	vfov     float64
 }
 
-func New(opts ...Option) (*Camera, error) {
+func New(opts ...Option) *Camera {
 	c := &Camera{
 		position: geom.NewPoint3(0, 0, 0),
 		focus:    1,
 		vfov:     90,
 	}
 
-	if err := c.Update(opts...); err != nil {
-		return nil, err
-	}
+	c.Update(opts...)
 
-	return c, nil
+	return c
+}
+
+func (c *Camera) Update(opts ...Option) {
+	for _, opt := range opts {
+		opt(c)
+	}
 }
 
 func (c *Camera) View(width, height int) *View {

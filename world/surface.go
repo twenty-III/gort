@@ -5,9 +5,10 @@ import (
 )
 
 type Hit struct {
-	T      float64
-	Point  geom.Point3
-	Normal geom.Vec3
+	T         float64
+	Point     geom.Point3
+	Normal    geom.Vec3
+	FrontFace bool
 }
 
 type Surface struct {
