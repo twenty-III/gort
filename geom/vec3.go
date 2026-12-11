@@ -2,7 +2,6 @@ package geom
 
 import (
 	"math"
-	"math/rand/v2"
 )
 
 type Vec3 struct {
@@ -37,6 +36,10 @@ func (v Vec3) Neg() Vec3 {
 	return v.Scale(-1)
 }
 
+func (v Vec3) Sub(u Vec3) Vec3 {
+	return v.Add(u.Neg())
+}
+
 func (v Vec3) LenSq() float64 {
 	return v.Dot(v)
 }
@@ -49,39 +52,38 @@ func (v Vec3) Norm() Vec3 {
 	return v.Scale(1 / v.Len())
 }
 
-func (v Vec3) Sub(u Vec3) Vec3 {
-	return v.Add(u.Neg())
+func (v Vec3) IsNearZeroEps(eps float64) bool {
+	return IsNearZeroEps(v.X, eps) &&
+		IsNearZeroEps(v.Y, eps) &&
+		IsNearZeroEps(v.Z, eps)
 }
 
-func (v Vec3) IsNear0() bool {
-	const nearZeroEps = 1e-8
-	return math.Abs(v.X) < nearZeroEps &&
-		math.Abs(v.Y) < nearZeroEps &&
-		math.Abs(v.Z) < nearZeroEps
+func (v Vec3) IsNearZero() bool {
+	return v.IsNearZeroEps(Eps)
 }
 
 func RandomVec3() Vec3 {
-	return NewVec3(rand.Float64(), rand.Float64(), rand.Float64())
+	return NewVec3(
+		RandFloat64(),
+		RandFloat64(),
+		RandFloat64(),
+	)
 }
 
-func RandomRangeVec3(min, max float64) Vec3 {
-	return RandomVec3().Scale(max - min).Add(NewVec3(min, min, min))
+func RandomVec3Range(min, max float64) Vec3 {
+	return NewVec3(
+		RandFloat64Range(min, max),
+		RandFloat64Range(min, max),
+		RandFloat64Range(min, max),
+	)
 }
 
 func RandomUnitVec3() Vec3 {
 	for {
-		v := RandomRangeVec3(-1, 1)
+		v := RandomVec3Range(-1, 1)
 		lenSq := v.LenSq()
 		if 1e-160 < lenSq && lenSq <= 1 {
 			return v.Scale(1 / math.Sqrt(lenSq))
 		}
 	}
-}
-
-func RandomHemiUnitVec3(normal Vec3) Vec3 {
-	dir := normal.Add(RandomUnitVec3())
-	if dir.IsNear0() {
-		return normal
-	}
-	return dir
 }

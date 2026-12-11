@@ -2,14 +2,14 @@ package world
 
 import (
 	"github.com/twenty-III/gort/color"
-	"github.com/twenty-III/gort/ray"
+	"github.com/twenty-III/gort/geom"
 )
 
 type ScatterRecord struct {
-	ScatteredRay ray.Ray
+	ScatteredRay geom.Ray
 	Attenuation  color.Color
 }
 
 type Material interface {
-	Scatter(rayIn ray.Ray, hit Hit) (ScatterRecord, bool)
+	Scatter(rayIn geom.Ray, hit Hit) (ScatterRecord, bool)
 }

@@ -10,7 +10,6 @@ import (
 	"github.com/twenty-III/gort/camera"
 	"github.com/twenty-III/gort/color"
 	"github.com/twenty-III/gort/geom"
-	"github.com/twenty-III/gort/ray"
 	"github.com/twenty-III/gort/world"
 )
 
@@ -72,7 +71,7 @@ func (r *Render) Render(w *world.World, c *camera.Camera) *Image {
 	return img
 }
 
-func rayColor(r ray.Ray, w *world.World, mDepth int) color.Color {
+func rayColor(r geom.Ray, w *world.World, mDepth int) color.Color {
 	att := color.White
 	hitRange := geom.NewInterval(0.000001, math.Inf(1))
 

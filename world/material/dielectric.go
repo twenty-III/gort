@@ -2,7 +2,7 @@ package material
 
 import (
 	"github.com/twenty-III/gort/color"
-	"github.com/twenty-III/gort/ray"
+	"github.com/twenty-III/gort/geom"
 	"github.com/twenty-III/gort/world"
 )
 
@@ -19,8 +19,8 @@ func NewDielectric(refrectiveIdx float64) *Dielectric {
 	return &Dielectric{refrectiveIdx}
 }
 
-func (d *Dielectric) Scatter(rayIn ray.Ray, hit world.Hit) (world.ScatterRecord, bool) {
-	riIn := MediumWater
+func (d *Dielectric) Scatter(rayIn geom.Ray, hit world.Hit) (world.ScatterRecord, bool) {
+	riIn := MediumAir
 	riOut := d.RefrectiveIdx
 
 	if !hit.FrontFace {

@@ -22,8 +22,8 @@ const (
 
 var sceneObjects = []world.Object{
 	world.NewObject(shape.NewSphere(geom.NewPoint3(0, 0, -1), 0.5), material.NewLambertian(color.Gray)),
-	world.NewObject(shape.NewSphere(geom.NewPoint3(0.7, -0.3, -0.8), 0.2), material.NewDielectric(1.33)),
-	world.NewObject(shape.NewSphere(geom.NewPoint3(-0.7, -0.3, -0.8), 0.2), material.NewDielectric(1.33)),
+	world.NewObject(shape.NewSphere(geom.NewPoint3(0.7, -0.3, -0.8), 0.2), material.NewDielectric(1/1.33)),
+	world.NewObject(shape.NewSphere(geom.NewPoint3(-0.7, -0.3, -0.8), 0.2), material.NewDielectric(1/1.33)),
 	world.NewObject(shape.NewSphere(geom.NewPoint3(0, -100.5, -1), 100), material.NewLambertian(color.DarkGray)),
 }
 

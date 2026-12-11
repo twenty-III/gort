@@ -4,7 +4,6 @@ import (
 	"math"
 
 	"github.com/twenty-III/gort/geom"
-	"github.com/twenty-III/gort/ray"
 	"github.com/twenty-III/gort/world"
 )
 
@@ -20,7 +19,7 @@ func NewSphere(center geom.Point3, radius float64) *Sphere {
 	}
 }
 
-func (s *Sphere) Hit(r ray.Ray, rayInterval geom.Interval) (world.Hit, bool) {
+func (s *Sphere) Hit(r geom.Ray, rayInterval geom.Interval) (world.Hit, bool) {
 	oc := s.Center.Sub(r.Origin())
 
 	a := r.Direction().LenSq()
@@ -47,7 +46,7 @@ func (s *Sphere) Hit(r ray.Ray, rayInterval geom.Interval) (world.Hit, bool) {
 	return world.Hit{}, false
 }
 
-func (s *Sphere) hitResults(t float64, r ray.Ray) world.Hit {
+func (s *Sphere) hitResults(t float64, r geom.Ray) world.Hit {
 	pt := r.At(t)
 	normal := pt.Sub(s.Center).Scale(1 / s.Radius)
 	frontFace := r.Direction().Dot(normal) < 0

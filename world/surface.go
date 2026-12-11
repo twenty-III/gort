@@ -2,7 +2,6 @@ package world
 
 import (
 	"github.com/twenty-III/gort/geom"
-	"github.com/twenty-III/gort/ray"
 )
 
 type Hit struct {
@@ -17,7 +16,7 @@ type Surface struct {
 	mat Material
 }
 
-func (s Surface) Scatter(rayIn ray.Ray) (ScatterRecord, bool) {
+func (s Surface) Scatter(rayIn geom.Ray) (ScatterRecord, bool) {
 	if s.mat == nil {
 		return ScatterRecord{}, false
 	}
