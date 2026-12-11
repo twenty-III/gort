@@ -1,12 +1,5 @@
 package geom
 
-import "math"
-
-var (
-	EmptyIv = Interval{math.Inf(1), math.Inf(-1)}
-	AllIv   = Interval{math.Inf(-1), math.Inf(1)}
-)
-
 type Interval struct {
 	Min, Max float64
 }

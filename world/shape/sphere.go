@@ -4,6 +4,7 @@ import (
 	"math"
 
 	"github.com/twenty-III/gort/geom"
+	"github.com/twenty-III/gort/ray"
 	"github.com/twenty-III/gort/world"
 )
 
@@ -19,11 +20,11 @@ func NewSphere(center geom.Point3, radius float64) *Sphere {
 	}
 }
 
-func (s *Sphere) Hit(ray geom.Ray, rayInterval geom.Interval) (world.Hit, bool) {
-	oc := s.Center.Sub(ray.Origin())
+func (s *Sphere) Hit(r ray.Ray, rayInterval geom.Interval) (world.Hit, bool) {
+	oc := s.Center.Sub(r.Origin())
 
-	a := ray.Direction().LenSq()
-	h := ray.Direction().Dot(oc)
+	a := r.Direction().LenSq()
+	h := r.Direction().Dot(oc)
 	c := oc.LenSq() - s.Radius*s.Radius
 
 	des := h*h - a*c
@@ -36,20 +37,20 @@ func (s *Sphere) Hit(ray geom.Ray, rayInterval geom.Interval) (world.Hit, bool) 
 	root2 := (h + sqrtD) / a
 
 	if rayInterval.Surrounds(root1) {
-		return s.hitResults(root1, ray), true
+		return s.hitResults(root1, r), true
 	}
 
 	if rayInterval.Surrounds(root2) {
-		return s.hitResults(root2, ray), true
+		return s.hitResults(root2, r), true
 	}
 
 	return world.Hit{}, false
 }
 
-func (s *Sphere) hitResults(t float64, ray geom.Ray) world.Hit {
-	pt := ray.At(t)
+func (s *Sphere) hitResults(t float64, r ray.Ray) world.Hit {
+	pt := r.At(t)
 	normal := pt.Sub(s.Center).Scale(1 / s.Radius)
-	frontFace := ray.Direction().Dot(normal) < 0
+	frontFace := r.Direction().Dot(normal) < 0
 	if !frontFace {
 		normal = normal.Neg()
 	}

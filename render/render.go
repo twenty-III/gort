@@ -10,6 +10,7 @@ import (
 	"github.com/twenty-III/gort/camera"
 	"github.com/twenty-III/gort/color"
 	"github.com/twenty-III/gort/geom"
+	"github.com/twenty-III/gort/ray"
 	"github.com/twenty-III/gort/world"
 )
 
@@ -71,22 +72,22 @@ func (r *Render) Render(w *world.World, c *camera.Camera) *Image {
 	return img
 }
 
-func rayColor(ray geom.Ray, w *world.World, mDepth int) color.Color {
+func rayColor(r ray.Ray, w *world.World, mDepth int) color.Color {
 	att := color.White
 	hitRange := geom.NewInterval(0.000001, math.Inf(1))
 
 	for range mDepth {
-		sf, ok := w.Intersect(ray, hitRange)
+		sf, ok := w.Intersect(r, hitRange)
 		if !ok {
-			return w.Background(ray).Dot(att)
+			return w.Background(r).Dot(att)
 		}
 
-		sr, ok := sf.Scatter(ray)
+		sr, ok := sf.Scatter(r)
 		if !ok {
 			return color.Black
 		}
 
-		ray = sr.ScatteredRay
+		r = sr.ScatteredRay
 		att = att.Dot(sr.Attenuation)
 	}
 

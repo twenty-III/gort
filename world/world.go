@@ -3,9 +3,10 @@ package world
 import (
 	"github.com/twenty-III/gort/color"
 	"github.com/twenty-III/gort/geom"
+	"github.com/twenty-III/gort/ray"
 )
 
-type BackgroundFunc func(ray geom.Ray) color.Color
+type BackgroundFunc func(r ray.Ray) color.Color
 
 type World struct {
 	objects    []Object
@@ -15,7 +16,7 @@ type World struct {
 func New(opts ...Option) *World {
 	w := &World{
 		objects: []Object{},
-		background: func(geom.Ray) color.Color {
+		background: func(ray.Ray) color.Color {
 			return color.Black
 		},
 	}
@@ -31,13 +32,13 @@ func (w *World) Update(opts ...Option) {
 	}
 }
 
-func (w *World) Intersect(ray geom.Ray, rayInterval geom.Interval) (Surface, bool) {
+func (w *World) Intersect(r ray.Ray, rayInterval geom.Interval) (Surface, bool) {
 	isHitting := false
 	var closestHit Hit
 	var closestMat Material
 
 	for _, obj := range w.objects {
-		if hit, ok := obj.Shape.Hit(ray, rayInterval); ok {
+		if hit, ok := obj.Shape.Hit(r, rayInterval); ok {
 			closestHit = hit
 			closestMat = obj.Material
 			isHitting = true
@@ -55,6 +56,6 @@ func (w *World) Intersect(ray geom.Ray, rayInterval geom.Interval) (Surface, boo
 	}, true
 }
 
-func (w *World) Background(ray geom.Ray) color.Color {
-	return w.background(ray)
+func (w *World) Background(r ray.Ray) color.Color {
+	return w.background(r)
 }

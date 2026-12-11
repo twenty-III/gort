@@ -1,7 +1,10 @@
 package world
 
-import "github.com/twenty-III/gort/geom"
+import (
+	"github.com/twenty-III/gort/geom"
+	"github.com/twenty-III/gort/ray"
+)
 
 type Shape interface {
-	Hit(ray geom.Ray, rayInterval geom.Interval) (Hit, bool)
+	Hit(r ray.Ray, rayInterval geom.Interval) (Hit, bool)
 }
