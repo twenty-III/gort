@@ -20,15 +20,13 @@ func NewDielectric(refrectiveIdx float64) *Dielectric {
 }
 
 func (d *Dielectric) Scatter(rayIn geom.Ray, hit world.Hit) (world.ScatterRecord, bool) {
-	riIn := MediumAir
-	riOut := d.RefrectiveIdx
-
-	if !hit.FrontFace {
-		riIn, riOut = riOut, riIn
+	eta := d.RefrectiveIdx
+	if hit.FrontFace {
+		eta = 1 / d.RefrectiveIdx
 	}
 
 	return world.ScatterRecord{
-		ScatteredRay: rayIn.Refrect(hit.Point, hit.Normal, riIn, riOut),
+		ScatteredRay: rayIn.Refrect(hit.Point, hit.Normal, eta),
 		Attenuation:  rgb.White,
 	}, true
 }

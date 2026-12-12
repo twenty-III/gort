@@ -47,3 +47,8 @@ After looking at these samples, if you are wondering that what do these even mea
 
 ### Our Watery World
 ![Our Watery World](our_watery_world.png)
+
+---
+
+### Our Shiny Bubbly World
+![Our Shinny Bubbly World](our_shiny_bubbly_world.png)
