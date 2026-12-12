@@ -22,7 +22,7 @@ func (l *Lambertian) Scatter(rayIn geom.Ray, hit world.Hit) (world.ScatterRecord
 	}
 
 	return world.ScatterRecord{
-		ScatteredRay: geom.NewRay(hit.Point, newDir),
+		ScatteredRay: geom.Ry(hit.Point, newDir),
 		Attenuation:  l.Attenuation,
 	}, true
 }

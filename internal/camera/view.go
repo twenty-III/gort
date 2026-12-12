@@ -15,5 +15,5 @@ func (v *View) Ray(ox, oy float64) geom.Ray {
 	loc := v.pixel00.Move(
 		v.pixelDx.Scale(ox).Add(v.pixelDy.Scale(oy)),
 	)
-	return geom.NewRay(v.origin, loc.Sub(v.origin))
+	return geom.Ry(v.origin, loc.Sub(v.origin))
 }
