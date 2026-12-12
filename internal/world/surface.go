@@ -1,7 +1,7 @@
 package world
 
 import (
-	"github.com/twenty-III/gort/geom"
+	"github.com/twenty-III/gort/internal/geom"
 )
 
 type Hit struct {

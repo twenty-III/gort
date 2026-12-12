@@ -1,6 +1,6 @@
 package camera
 
-import "github.com/twenty-III/gort/geom"
+import "github.com/twenty-III/gort/internal/geom"
 
 type Option func(*Camera)
 

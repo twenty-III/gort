@@ -7,10 +7,10 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/twenty-III/gort/camera"
-	"github.com/twenty-III/gort/color"
-	"github.com/twenty-III/gort/geom"
-	"github.com/twenty-III/gort/world"
+	"github.com/twenty-III/gort/internal/camera"
+	"github.com/twenty-III/gort/internal/color"
+	"github.com/twenty-III/gort/internal/geom"
+	"github.com/twenty-III/gort/internal/world"
 )
 
 type Render struct {

@@ -3,8 +3,8 @@ package shape
 import (
 	"math"
 
-	"github.com/twenty-III/gort/geom"
-	"github.com/twenty-III/gort/world"
+	"github.com/twenty-III/gort/internal/geom"
+	"github.com/twenty-III/gort/internal/world"
 )
 
 type Sphere struct {

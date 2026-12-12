@@ -3,7 +3,7 @@ package camera
 import (
 	"math"
 
-	"github.com/twenty-III/gort/geom"
+	"github.com/twenty-III/gort/internal/geom"
 )
 
 type Camera struct {
@@ -14,7 +14,7 @@ type Camera struct {
 
 func New(opts ...Option) *Camera {
 	c := &Camera{
-		position: geom.NewPoint3(0, 0, 0),
+		position: geom.P3(0, 0, 0),
 		focus:    1,
 		vfov:     90,
 	}
@@ -34,14 +34,14 @@ func (c *Camera) View(width, height int) *View {
 	viewportHeight := 2 * math.Tan(geom.DegToRad(c.vfov)/2) * c.focus
 	viewportWidth := viewportHeight * (float64(width) / float64(height))
 
-	viewPortX := geom.NewVec3(viewportWidth, 0, 0)
-	viewPortY := geom.NewVec3(0, -viewportHeight, 0)
+	viewPortX := geom.V3(viewportWidth, 0, 0)
+	viewPortY := geom.V3(0, -viewportHeight, 0)
 
 	pixelDx := viewPortX.Scale(1.0 / float64(width))
 	pixelDy := viewPortY.Scale(1.0 / float64(height))
 
 	upperLeft := c.position.Move(
-		geom.NewVec3(0, 0, -c.focus).
+		geom.V3(0, 0, -c.focus).
 			Add(viewPortX.Scale(-0.5)).
 			Add(viewPortY.Scale(-0.5)),
 	)

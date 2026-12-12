@@ -9,7 +9,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/twenty-III/gort/color"
+	"github.com/twenty-III/gort/internal/color"
 )
 
 type Image struct {

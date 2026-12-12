@@ -1,9 +1,9 @@
 package background
 
 import (
-	"github.com/twenty-III/gort/color"
-	"github.com/twenty-III/gort/geom"
-	"github.com/twenty-III/gort/world"
+	"github.com/twenty-III/gort/internal/color"
+	"github.com/twenty-III/gort/internal/geom"
+	"github.com/twenty-III/gort/internal/world"
 )
 
 func Solid(c color.Color) world.BackgroundFunc {
