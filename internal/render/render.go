@@ -73,7 +73,7 @@ func (r *Render) Render(w *world.World, c *camera.Camera) *Image {
 
 func rayColor(r geom.Ray, w *world.World, mDepth int) color.Color {
 	att := color.White
-	hitRange := geom.NewInterval(0.000001, math.Inf(1))
+	hitRange := geom.Iv(0.000001, math.Inf(1))
 
 	for range mDepth {
 		sf, ok := w.Intersect(r, hitRange)

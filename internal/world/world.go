@@ -41,7 +41,7 @@ func (w *World) Intersect(r geom.Ray, rayInterval geom.Interval) (Surface, bool)
 			closestHit = hit
 			closestMat = obj.Material
 			isHitting = true
-			rayInterval.Max = hit.T
+			rayInterval.Mx = hit.T
 		}
 	}
 

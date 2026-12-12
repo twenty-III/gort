@@ -20,10 +20,10 @@ func NewSphere(center geom.Point3, radius float64) *Sphere {
 }
 
 func (s *Sphere) Hit(r geom.Ray, rayInterval geom.Interval) (world.Hit, bool) {
-	oc := s.Center.Sub(r.Origin())
+	oc := s.Center.Sub(r.O)
 
-	a := r.Direction().LenSq()
-	h := r.Direction().Dot(oc)
+	a := r.Dir.LenSq()
+	h := r.Dir.Dot(oc)
 	c := oc.LenSq() - s.Radius*s.Radius
 
 	des := h*h - a*c
@@ -49,7 +49,7 @@ func (s *Sphere) Hit(r geom.Ray, rayInterval geom.Interval) (world.Hit, bool) {
 func (s *Sphere) hitResults(t float64, r geom.Ray) world.Hit {
 	pt := r.At(t)
 	normal := pt.Sub(s.Center).Scale(1 / s.Radius)
-	frontFace := r.Direction().Dot(normal) < 0
+	frontFace := r.Dir.Dot(normal) < 0
 	if !frontFace {
 		normal = normal.Neg()
 	}

@@ -21,5 +21,5 @@ func (m *Metal) Scatter(rayIn geom.Ray, hit world.Hit) (world.ScatterRecord, boo
 	return world.ScatterRecord{
 		ScatteredRay: scattered,
 		Attenuation:  m.Albedo,
-	}, hit.Normal.Dot(scattered.Direction()) > 0
+	}, hit.Normal.Dot(scattered.Dir) > 0
 }
