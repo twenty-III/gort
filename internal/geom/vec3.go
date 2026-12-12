@@ -48,7 +48,7 @@ func (v Vec3) Len() float64 {
 	return math.Sqrt(v.LenSq())
 }
 
-func (v Vec3) Norm() Vec3 {
+func (v Vec3) Unit() Vec3 {
 	return v.Scale(1 / v.Len())
 }
 

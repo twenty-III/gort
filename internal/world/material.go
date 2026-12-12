@@ -1,13 +1,13 @@
 package world
 
 import (
-	"github.com/twenty-III/gort/internal/color"
 	"github.com/twenty-III/gort/internal/geom"
+	"github.com/twenty-III/gort/internal/rgb"
 )
 
 type ScatterRecord struct {
 	ScatteredRay geom.Ray
-	Attenuation  color.Color
+	Attenuation  rgb.Color
 }
 
 type Material interface {

@@ -1,16 +1,16 @@
 package material
 
 import (
-	"github.com/twenty-III/gort/internal/color"
 	"github.com/twenty-III/gort/internal/geom"
+	"github.com/twenty-III/gort/internal/rgb"
 	"github.com/twenty-III/gort/internal/world"
 )
 
 type Lambertian struct {
-	Attenuation color.Color
+	Attenuation rgb.Color
 }
 
-func NewLambertian(attenuation color.Color) *Lambertian {
+func NewLambertian(attenuation rgb.Color) *Lambertian {
 	return &Lambertian{attenuation}
 }
 

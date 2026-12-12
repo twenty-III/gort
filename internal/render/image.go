@@ -9,7 +9,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/twenty-III/gort/internal/color"
+	"github.com/twenty-III/gort/internal/rgb"
 )
 
 type Image struct {
@@ -27,7 +27,7 @@ func NewImage(width, height int) *Image {
 	}
 }
 
-func (i *Image) Set(x, y int, c color.Color) {
+func (i *Image) Set(x, y int, c rgb.Color) {
 	c = c.ToneMap().Gamma()
 	i.buf.SetNRGBA(x, y, stdclr.NRGBA{
 		R: uint8(math.Round(255 * c.R)),

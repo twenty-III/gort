@@ -1,8 +1,8 @@
 package material
 
 import (
-	"github.com/twenty-III/gort/internal/color"
 	"github.com/twenty-III/gort/internal/geom"
+	"github.com/twenty-III/gort/internal/rgb"
 	"github.com/twenty-III/gort/internal/world"
 )
 
@@ -29,6 +29,6 @@ func (d *Dielectric) Scatter(rayIn geom.Ray, hit world.Hit) (world.ScatterRecord
 
 	return world.ScatterRecord{
 		ScatteredRay: rayIn.Refrect(hit.Point, hit.Normal, riIn, riOut),
-		Attenuation:  color.White,
+		Attenuation:  rgb.White,
 	}, true
 }

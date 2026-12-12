@@ -1,20 +1,21 @@
 package background
 
 import (
-	"github.com/twenty-III/gort/internal/color"
 	"github.com/twenty-III/gort/internal/geom"
+	"github.com/twenty-III/gort/internal/rgb"
 	"github.com/twenty-III/gort/internal/world"
 )
 
-func Solid(c color.Color) world.BackgroundFunc {
-	return func(geom.Ray) color.Color {
+func Solid(c rgb.Color) world.BackgroundFunc {
+	return func(geom.Ray) rgb.Color {
 		return c
 	}
 }
 
-func Gradient(top, bottom color.Color) world.BackgroundFunc {
-	return func(r geom.Ray) color.Color {
-		t := geom.Clamp01(0.5 * (r.Dir.Y + 1))
+func Gradient(top, bottom rgb.Color) world.BackgroundFunc {
+	return func(r geom.Ray) rgb.Color {
+		unitDir := r.Dir.Unit()
+		t := geom.Clamp01(0.5 * (unitDir.Y + 1))
 		return bottom.Lerp(top, t)
 	}
 }

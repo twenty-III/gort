@@ -1,11 +1,11 @@
 package world
 
 import (
-	"github.com/twenty-III/gort/internal/color"
 	"github.com/twenty-III/gort/internal/geom"
+	"github.com/twenty-III/gort/internal/rgb"
 )
 
-type BackgroundFunc func(r geom.Ray) color.Color
+type BackgroundFunc func(r geom.Ray) rgb.Color
 
 type World struct {
 	objects    []Object
@@ -15,8 +15,8 @@ type World struct {
 func New(opts ...Option) *World {
 	w := &World{
 		objects: []Object{},
-		background: func(geom.Ray) color.Color {
-			return color.Black
+		background: func(geom.Ray) rgb.Color {
+			return rgb.Black
 		},
 	}
 
@@ -55,6 +55,6 @@ func (w *World) Intersect(r geom.Ray, rayInterval geom.Interval) (Surface, bool)
 	}, true
 }
 
-func (w *World) Background(r geom.Ray) color.Color {
+func (w *World) Background(r geom.Ray) rgb.Color {
 	return w.background(r)
 }

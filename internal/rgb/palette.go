@@ -1,4 +1,4 @@
-package color
+package rgb
 
 var (
 	Black     = RGB(0, 0, 0)

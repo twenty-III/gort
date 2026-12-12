@@ -28,7 +28,8 @@ func (r Ray) Reflect(pt Point3, normal Vec3) Ray {
 }
 
 func (r Ray) Refrect(pt Point3, normal Vec3, riIn, riOut float64) Ray {
-	cosThetaIn := min(-r.Dir.Dot(normal), 1.0)
+	unitDir := r.Dir.Unit()
+	cosThetaIn := min(-unitDir.Dot(normal), 1.0)
 	inOverOut := riIn / riOut
 
 	sinThetaIn := math.Sqrt(1 - cosThetaIn*cosThetaIn)
@@ -36,8 +37,8 @@ func (r Ray) Refrect(pt Point3, normal Vec3, riIn, riOut float64) Ray {
 		return r.Reflect(pt, normal)
 	}
 
-	rPrp := r.Dir.Add(normal.Scale(cosThetaIn)).Scale(inOverOut)
-	rPll := normal.Scale(-math.Sqrt(1 - rPrp.LenSq()))
+	rPrp := unitDir.Add(normal.Scale(cosThetaIn)).Scale(inOverOut)
+	rPll := normal.Scale(-math.Sqrt(max(0, 1-rPrp.LenSq())))
 	return Ry(pt, rPrp.Add(rPll))
 }
 

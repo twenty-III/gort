@@ -5,9 +5,9 @@ import (
 	"os"
 
 	"github.com/twenty-III/gort/internal/camera"
-	"github.com/twenty-III/gort/internal/color"
 	"github.com/twenty-III/gort/internal/geom"
 	"github.com/twenty-III/gort/internal/render"
+	"github.com/twenty-III/gort/internal/rgb"
 	"github.com/twenty-III/gort/internal/world"
 	"github.com/twenty-III/gort/internal/world/background"
 	"github.com/twenty-III/gort/internal/world/material"
@@ -23,20 +23,21 @@ const (
 var sceneObjects = []world.Object{
 	world.NewObject(shape.NewSphere(geom.P3(0, 0, -1), 0.5), material.NewDielectric(1.5)),
 	world.NewObject(shape.NewSphere(geom.P3(0, 0, -1), 0.4), material.NewDielectric(1/1.5)),
-	world.NewObject(shape.NewSphere(geom.P3(0.7, -0.3, -0.8), 0.2), material.NewLambertian(color.Teal)),
-	world.NewObject(shape.NewSphere(geom.P3(-0.7, -0.3, -0.8), 0.2), material.NewLambertian(color.Cyan)),
-	world.NewObject(shape.NewSphere(geom.P3(0, -100.5, -1), 100), material.NewLambertian(color.DarkGray)),
+	world.NewObject(shape.NewSphere(geom.P3(0.7, -0.3, -0.8), 0.2), material.NewLambertian(rgb.Teal)),
+	world.NewObject(shape.NewSphere(geom.P3(-0.7, -0.3, -0.8), 0.2), material.NewLambertian(rgb.Cyan)),
+	world.NewObject(shape.NewSphere(geom.P3(0, -100.5, -1), 100), material.NewLambertian(rgb.DarkGray)),
 }
 
 func main() {
 	scene := world.New(
 		world.WithObjects(sceneObjects),
-		world.WithBackground(background.Gradient(color.SkyBlue, color.Red)),
+		world.WithBackground(background.Gradient(rgb.SkyBlue, rgb.Red)),
 	)
 
 	cam := camera.New(
+		geom.P3(0, 1, 1),
+		geom.P3(0, 0, -1),
 		camera.WithVFov(25),
-		camera.WithPosition(geom.P3(0, 0, 2)),
 	)
 
 	renderer := render.New(

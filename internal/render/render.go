@@ -8,8 +8,8 @@ import (
 	"sync/atomic"
 
 	"github.com/twenty-III/gort/internal/camera"
-	"github.com/twenty-III/gort/internal/color"
 	"github.com/twenty-III/gort/internal/geom"
+	"github.com/twenty-III/gort/internal/rgb"
 	"github.com/twenty-III/gort/internal/world"
 )
 
@@ -45,7 +45,7 @@ func (r *Render) Render(w *world.World, c *camera.Camera) *Image {
 	img := NewImage(r.width, r.height)
 	vp := c.View(r.width, r.height)
 
-	eval := func(ox, oy float64) color.Color {
+	eval := func(ox, oy float64) rgb.Color {
 		return rayColor(vp.Ray(ox, oy), w, r.maxDepth)
 	}
 
@@ -71,8 +71,8 @@ func (r *Render) Render(w *world.World, c *camera.Camera) *Image {
 	return img
 }
 
-func rayColor(r geom.Ray, w *world.World, mDepth int) color.Color {
-	att := color.White
+func rayColor(r geom.Ray, w *world.World, mDepth int) rgb.Color {
+	att := rgb.White
 	hitRange := geom.Iv(0.000001, math.Inf(1))
 
 	for range mDepth {
@@ -83,19 +83,19 @@ func rayColor(r geom.Ray, w *world.World, mDepth int) color.Color {
 
 		sr, ok := sf.Scatter(r)
 		if !ok {
-			return color.Black
+			return rgb.Black
 		}
 
 		r = sr.ScatteredRay
 		att = att.Dot(sr.Attenuation)
 	}
 
-	return color.Black
+	return rgb.Black
 }
 
-func samplePixel(x, y, grid int, eval func(ox, oy float64) color.Color) color.Color {
+func samplePixel(x, y, grid int, eval func(ox, oy float64) rgb.Color) rgb.Color {
 	inv := 1 / float64(grid)
-	sum := color.Black
+	sum := rgb.Black
 
 	for sy := range grid {
 		for sx := range grid {
